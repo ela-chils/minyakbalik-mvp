@@ -19,3 +19,6 @@ Bentuk ini dipilih karena MinyakBalik sudah memiliki alur transaksi yang dapat d
 -Penjual dan pembeli melakukan konfirmasi transaksi.
 -Pembayaran disimulasikan.
 -Kedua pihak memberikan rating.
+
+# Pembagian Kartu
+https://trello.com/b/Q0MRvu5A/minyakbalik
