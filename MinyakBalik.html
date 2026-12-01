@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>MinyakBalik – Prototipe Penjual &amp; Pembeli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg:#F5F4EC;
+    --card:#fff;
+    --ink:#16301f;
+    --mut:#4a5e50;
+    --line:#dfe8da;
+    --g:#236B3B;
+    --gl:#EAF5E8;
+    --on:#fff;
+    --star:#9A6700;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --bg:#0f160e;
+        --card:#172218;
+        --ink:#e8efe5;
+        --mut:#a9b9ad;
+        --line:#2b3a2d;
+        --g:#65A765;
+        --gl:#1f3322;
+        --on:#0e1a10;
+        --star:#E8C25A
+    }
+}
+:root[data-theme="dark"] {
+    --bg:#0f160e;
+    --card:#172218;
+    --ink:#e8efe5;
+    --mut:#a9b9ad;
+    --line:#2b3a2d;
+    --g:#65A765;
+    --gl:#1f3322;
+    --on:#0e1a10;
+    --star:#E8C25A
+}
+html {
+    scroll-padding-top:env(safe-area-inset-top,0px)
+}
+* {
+    box-sizing:border-box
+}
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.45 'Plus Jakarta Sans',system-ui,sans-serif
+}
+.top {
+    max-width:900px;
+    margin:0 auto;
+    padding:20px 16px 0
+}
+.top h1 {
+    margin:0;
+    font-size:22px;
+    color:var(--g)
+}
+.top p {
+    margin:2px 0 12px;
+    color:var(--mut);
+    font-size:13px
+}
+.stg {
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    align-items:center
+}
+.stg span {
+    padding:5px 11px;
+    border-radius:20px;
+    background:var(--gl);
+    color:var(--mut);
+    font-size:12px;
+    font-weight:700
+}
+.stg span.d {
+    color:var(--g)
+}
+.stg span.n {
+    background:var(--g);
+    color:var(--on)
+}
+.stg button {
+    margin-left:auto;
+    min-height:44px;
+    padding:0 14px;
+    border-radius:12px;
+    border:1.5px solid var(--g);
+    background:none;
+    color:var(--g);
+    font:700 13px 'Plus Jakarta Sans',sans-serif;
+    cursor:pointer
+}
+.wrap {
+    display:flex;
+    gap:32px;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding:16px
+}
+.col {
+    width:360px;
+    max-width:100%
+}
+.col>h2 {
+    margin:0 0 8px;
+    font-size:14px;
+    text-align:center;
+    color:var(--mut)
+}
+.ph {
+    height:700px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:28px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden
+}
+.hd {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 16px 8px
+}
+.hd h3 {
+    flex:1;
+    margin:0;
+    font-size:17px
+}
+.bd {
+    flex:1;
+    overflow:auto;
+    padding:10px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px
+}
+.ft {
+    padding:12px 16px 16px;
+    border-top:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    gap:6px
+}
+.c {
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px;
+    background:var(--card)
+}
+.k {
+    font-size:12px;
+    font-weight:700;
+    color:var(--mut);
+    display:block;
+    margin-bottom:6px
+}
+.m {
+    font-size:12px;
+    color:var(--mut)
+}
+.t {
+    font-weight:800
+}
+.r {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px
+}
+.pb,.sb {
+    height:50px;
+    border-radius:12px;
+    font:800 15px 'Plus Jakarta Sans',sans-serif;
+    width:100%;
+    cursor:pointer;
+    border:0;
+    background:var(--g);
+    color:var(--on)
+}
+.sb {
+    background:none;
+    border:1.5px solid var(--g);
+    color:var(--g);
+    height:46px
+}
+.pb:disabled {
+    opacity:.45;
+    cursor:not-allowed
+}
+.o {
+    flex:1;
+    position:relative;
+    text-align:left;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    border-radius:14px;
+    padding:12px;
+    min-height:60px;
+    font:inherit;
+    color:inherit;
+    cursor:pointer
+}
+.o.on {
+    border:2px solid var(--g);
+    background:var(--gl)
+}
+.o.on::after {
+    content:'✓';
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:var(--g);
+    color:var(--on);
+    font-size:12px;
+    line-height:20px;
+    text-align:center
+}
+.o b {
+    display:block
+}
+input {
+    width:100%;
+    height:48px;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    background:var(--card);
+    color:var(--ink);
+    padding:0 14px;
+    font:600 15px 'Plus Jakarta Sans',sans-serif
+}
+.tg {
+    display:inline-block;
+    background:var(--gl);
+    color:var(--g);
+    border-radius:20px;
+    padding:5px 11px;
+    font-weight:700;
+    font-size:12px
+}
+.th {
+    width:60px;
+    height:60px;
+    border-radius:12px;
+    background:var(--bg);
+    display:grid;
+    place-items:center;
+    flex:none
+}
+.q {
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    border:0;
+    background:var(--gl);
+    color:var(--g);
+    font:800 22px 'Plus Jakarta Sans',sans-serif;
+    cursor:pointer
+}
+.sr {
+    border:0;
+    background:none;
+    font-size:30px;
+    cursor:pointer;
+    min-width:44px;
+    min-height:44px;
+    padding:0 2px
+}
+.ok {
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:var(--g);
+    color:var(--on);
+    display:grid;
+    place-items:center;
+    font-size:30px;
+    font-weight:800;
+    margin:0 auto
+}
+.ctr {
+    text-align:center
+}
+.hl {
+    background:var(--gl)
+}
+.info {
+    max-width:760px;
+    margin:0 auto;
+    padding:0 16px 24px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap
+}
+.info .c {
+    flex:1;
+    min-width:280px
+}
+.info ol {
+    margin:6px 0 0;
+    padding-left:18px;
+    font-size:13px;
+    color:var(--mut)
+}
+    </style>
+</head>
+<body>
+    <div class="top">
+        <h1>MinyakBalik</h1>
+        <p>Masuk dulu di tiap HP dan pilih peran Penjual atau Pembeli. Setelah itu aksi di satu HP langsung muncul di HP lainnya.</p>
+        <div class="stg" id="stg"></div>
+    </div>
+
+    <div class="wrap">
+        <div class="col">
+            <h2 id="h1"></h2>
+            <div class="ph" id="p1"></div>
+        </div>
+        <div class="col">
+            <h2 id="h2"></h2>
+            <div class="ph" id="p2"></div>
+        </div>
+    </div>
+
+    <div class="info" id="info"></div>
+
+    <script>
+var D=function() {
+    return {
+        stage:0,qty:5,method:'jemput',photo:false,bv:'list',bm:'jemput',w:4.8,pay:'GoPay',paying:false,rs:0,rb:0,rsd:false,rbd:false,log:[],ph:[ {
+            in:0,role:'s'
+        }
+        , {
+            in:0,role:'b'
+        }
+        ]
+    }
+}
+;
+var T=D(),PRICE=5000;
+var $=function(q) {
+    return document.querySelector(q)
+}
+;
+var rp=function(n) {
+    return 'Rp'+Math.round(n).toLocaleString('id-ID')
+}
+;
+var fm=function(n) {
+    return String(n).replace('.',',')
+}
+;
+var lg=function(x) {
+    T.log.unshift(x)
+}
+;
+var bot=function(w,h) {
+    return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 40 56" aria-hidden="true"><rect x="14" width="12" height="7" rx="2" fill="#236B3B"/><path d="M14 8h12v5c0 3 8 5 8 12v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V25c0-7 8-9 8-12z" fill="#E8C25A"/><rect x="11" y="28" width="18" height="14" rx="2" fill="#fff" opacity=".75"/></svg>'
+}
+;
+var stars=function(n,k) {
+    var s='';
+    for(var i=1;i<=5;i++)s+='<button class="sr" data-a="'+k+':'+i+'" aria-label="'+i+' bintang" aria-pressed="'+(n>=i)+'" style="color:'+(n>=i?'var(--star)':'var(--line)')+'">★</button>';
+    return s
+}
+;
+var wait=function(x) {
+    return '<div class="m ctr">'+x+'</div>'
+}
+;
+var offer=function() {
+    return '<div class="c r"><div class="th">'+bot(28,40)+'</div><div style="flex:1"><div class="t">Minyak Jelantah '+fm(T.qty)+' Liter</div><div class="m">Perkiraan '+rp(T.qty*PRICE)+' · '+(T.method=='jemput'?'Dijemput pembeli':'Antar sendiri')+'</div></div></div>'
+}
+;
+var total=function() {
+    return T.w*PRICE
+}
+;
+var wOk=function() {
+    return T.w>0&&T.w<=50
+}
+;
+var rate=function(who,n,k,done,send) {
+    return '<div class="c ctr"><div class="t">'+who+'</div>'+(done?'<div class="t" style="color:var(--star);font-size:22px">★ '+n+'/5</div><div class="m">Rating terkirim</div>':'<div>'+stars(n,k)+'</div><button class="pb" data-a="'+send+'"'+(n?'':' disabled')+'>Kirim rating</button>')+'</div>'
+}
+;
+var paidBox=function(who) {
+    return '<div class="ctr"><div class="ok" aria-hidden="true">✓</div><div class="t" style="font-size:18px;margin-top:8px">Pembayaran berhasil</div><div class="m">'+(who=='s'?'Anda menerima ':'Anda membayar ')+rp(total())+' via '+T.pay+'</div></div>'
+}
+;
+var done=function(who) {
+    return '<div class="ctr"><div class="ok" aria-hidden="true">✓</div><div class="t" style="font-size:18px;margin-top:8px">Transaksi selesai</div><div class="m">ID #MB240901 · '+fm(T.w)+' L · '+rp(total())+'</div></div><div class="c ctr"><div class="m">'+(who=='s'?'Rating dari pembeli':'Rating dari penjual')+'</div><div class="t" style="color:var(--star);font-size:24px">★ '+(who=='s'?T.rb:T.rs)+'/5</div></div>'
+}
+;
+function seller() {
+    var s=T.stage;
+    if(s==0)return {
+        t:'Jual Minyak Jelantah',b:'<button class="c" data-a="ph" style="width:100%;height:96px;border:2px dashed var(--g);background:var(--gl);color:var(--ink);font:inherit;cursor:pointer">'+(T.photo?'<div class="r" style="justify-content:center;gap:10px">'+bot(30,42)+bot(30,42)+bot(30,42)+'</div><div class="m">Foto ditambahkan ✓</div>':'<div class="t">Ketuk untuk tambah foto</div><div class="m">Foto jernih membantu pembeli menilai kualitas</div>')+'</button><div class="c"><span class="k">Jumlah minyak</span><div class="r"><button class="q" data-a="q-" aria-label="Kurangi">−</button><div class="t" style="font-size:22px">'+T.qty+' Liter</div><button class="q" data-a="q+" aria-label="Tambah">+</button></div><p class="m" style="margin:8px 0 0">Perkiraan <b style="color:var(--g)">'+rp(T.qty*PRICE)+'</b> (Rp5.000/liter). Final mengikuti berat aktual.</p></div><div class="r"><button class="o'+(T.method=='jemput'?' on':'')+'" data-a="m:jemput" aria-pressed="'+(T.method=='jemput')+'"><b>Dijemput</b><span class="m">Pembeli datang</span></button><button class="o'+(T.method=='antar'?' on':'')+'" data-a="m:antar" aria-pressed="'+(T.method=='antar')+'"><b>Antar sendiri</b><span class="m">Ke titik koleksi</span></button></div>',f:'<button class="pb" data-a="list">Pasang Penawaran</button>'
+    }
+    ;
+    if(s==1)return {
+        t:'Status Penawaran',b:offer()+'<div class="c hl"><b>Penawaran tayang</b><p class="m" style="margin:4px 0 0">Menunggu pembeli memesan. Anda akan dapat notifikasi.</p></div>',f:'<button class="sb" data-a="cancel">Batalkan penawaran</button>'
+    }
+    ;
+    if(s==2)return {
+        t:'Pesanan Masuk',b:'<div class="c hl"><b>Budi (CV Hijau Lestari) memesan</b><p class="m" style="margin:4px 0 0">Metode: '+(T.bm=='jemput'?'dijemput ke lokasi Anda':'Anda antar ke titik koleksi')+'.</p></div>'+offer(),f:wait('Siapkan minyak. Pembeli akan menimbang dan mengirim hasilnya.')
+    }
+    ;
+    if(s==3)return {
+        t:'Konfirmasi Berat',b:'<div class="c"><span class="k">Hasil timbang pembeli</span><div class="t" style="font-size:30px">'+fm(T.w)+' L</div><div class="m">Perkiraan awal '+fm(T.qty)+' L</div></div><div class="c hl r"><span class="m">'+fm(T.w)+' L × Rp5.000</span><span class="t" style="font-size:22px;color:var(--g)">'+rp(total())+'</span></div>',f:'<button class="pb" data-a="sconf">Setujui '+fm(T.w)+' L · '+rp(total())+'</button><button class="sb" data-a="redo">Ajukan koreksi</button>'
+    }
+    ;
+    if(s==4)return {
+        t:'Menunggu Pembayaran',b:'<div class="c hl"><b>Berat disetujui</b><p class="m" style="margin:4px 0 0">'+fm(T.w)+' L · '+rp(total())+'. Pembeli sedang memilih metode bayar.</p></div>',f:wait('Menunggu pembeli membayar')
+    }
+    ;
+    if(s==5)return {
+        t:'Pembayaran Diterima',b:paidBox('s')+rate('Nilai pembeli',T.rs,'rs',T.rsd,'rsend'),f:T.rsd?wait('Menunggu pembeli memberi rating'):''
+    }
+    ;
+    return {
+        t:'Selesai',b:done('s'),f:'<button class="sb" data-a="reset">Ulangi simulasi</button>'
+    }
+    ;
+}
+function buyer() {
+    var s=T.stage;
+    if(s==0)return {
+        t:'Cari Minyak Jelantah',b:'<input aria-label="Cari lokasi" placeholder="Cari lokasi atau kecamatan"><div class="c ctr" style="padding:32px 12px"><div class="t">Belum ada penawaran</div><div class="m">Belum ada penjual di sekitar Anda. Coba lagi nanti.</div></div>',f:''
+    }
+    ;
+    if(s==1&&T.bv=='list')return {
+        t:'Cari Minyak Jelantah',b:'<input aria-label="Cari lokasi" placeholder="Cari lokasi atau kecamatan"><div class="m"><b>1 penawaran</b> di sekitar Anda</div><button class="c r" data-a="bdetail" style="width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="th">'+bot(28,40)+'</div><div style="flex:1"><div class="t">Minyak Jelantah '+fm(T.qty)+' Liter</div><div class="t" style="color:var(--g)">'+rp(T.qty*PRICE)+'</div><div class="m">0,8 km · ★ 4,8 · Siti Nurhaliza</div></div></button>',f:''
+    }
+    ;
+    if(s==1)return {
+        t:'Detail Penawaran',b:'<div class="c"><div class="th" style="width:100%;height:84px;gap:12px;grid-auto-flow:column;margin-bottom:8px">'+bot(34,50)+bot(34,50)+bot(34,50)+'</div><div class="t" style="font-size:17px">Minyak Jelantah '+fm(T.qty)+' Liter</div><div class="m">Rp5.000 / liter · bersih, tidak bercampur air</div><div style="margin-top:8px"><span class="tg">0,8 km</span> <span class="tg">★ 4,8</span></div></div><div class="r"><button class="o'+(T.bm=='jemput'?' on':'')+'" data-a="bm:jemput" aria-pressed="'+(T.bm=='jemput')+'"><b>Saya jemput</b><span class="m">1–2 jam</span></button><button class="o'+(T.bm=='antar'?' on':'')+'" data-a="bm:antar" aria-pressed="'+(T.bm=='antar')+'"><b>Penjual antar</b><span class="m">Titik koleksi</span></button></div><div class="c hl"><b>Harga final = berat ditimbang</b></div>',f:'<button class="pb" data-a="order">Pesan Sekarang</button><button class="sb" data-a="bback">Kembali</button>'
+    }
+    ;
+    if(s==2)return {
+        t:'Timbang Minyak',b:'<div class="c hl"><b>Pesanan dibuat</b><p class="m" style="margin:4px 0 0">Timbang minyak di lokasi, lalu masukkan berat aktual.</p></div><div class="c"><label class="k" for="w">Berat aktual (Liter)</label><input id="w" inputmode="decimal" value="'+fm(T.w)+'" style="font-size:26px;font-weight:800;height:56px;text-align:center"><div class="r" style="margin-top:8px"><span class="m">Perkiraan '+fm(T.qty)+' L</span><span class="t" style="color:var(--g)">'+rp(total())+'</span></div></div>',f:'<button class="pb" data-a="weigh"'+(wOk()?'':' disabled')+'>Kirim Hasil Timbang</button>'
+    }
+    ;
+    if(s==3)return {
+        t:'Menunggu Penjual',b:'<div class="c hl"><b>Hasil timbang terkirim</b><p class="m" style="margin:4px 0 0">'+fm(T.w)+' L · '+rp(total())+'. Menunggu penjual menyetujui.</p></div>',f:wait('Menunggu konfirmasi penjual')
+    }
+    ;
+    if(s==4)return {
+        t:'Pembayaran',b:'<div class="c r"><div><div class="t">Minyak Jelantah · '+fm(T.w)+' L</div><div class="m">dari Siti Nurhaliza</div></div><div class="t" style="font-size:18px;color:var(--g)">'+rp(total())+'</div></div><span class="k" style="margin:0">Metode pembayaran</span>'+['GoPay','OVO','DANA','Transfer Bank'].map(function(p) {
+            return '<button class="o'+(T.pay==p?' on':'')+'" data-a="pay:'+p+'" aria-pressed="'+(T.pay==p)+'" style="flex:none;min-height:48px"><b>'+p+'</b></button>'
+        }
+        ).join(''),f:'<button class="pb" data-a="dopay"'+(T.paying?' disabled':'')+'>'+(T.paying?'Memproses…':'Bayar '+rp(total()))+'</button>'
+    }
+    ;
+    if(s==5)return {
+        t:'Pembayaran Berhasil',b:paidBox('b')+rate('Nilai penjual',T.rb,'rb',T.rbd,'rbsend'),f:T.rbd?wait('Menunggu penjual memberi rating'):''
+    }
+    ;
+    return {
+        t:'Selesai',b:done('b'),f:'<button class="sb" data-a="reset">Ulangi simulasi</button>'
+    }
+    ;
+}
+function login(i) {
+    var r=T.ph[i].role,s=r=='s';
+    return {
+        t:'Masuk',b:'<div class="ctr"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z" fill="#E8C25A"/><path d="M12 19c0-4 3-6 7-6 0 4-3 6-7 6z" fill="#65A765"/></svg><div class="t" style="font-size:24px;color:var(--g)">MinyakBalik</div><div class="m">Kumpulkan. Transaksikan. Daur Ulang.</div></div><span class="k" style="margin:0">Masuk sebagai</span><div class="r"><button class="o'+(s?' on':'')+'" data-a="role:'+i+':s" aria-pressed="'+s+'"><b>Penjual</b><span class="m">Jual minyak</span></button><button class="o'+(!s?' on':'')+'" data-a="role:'+i+':b" aria-pressed="'+!s+'"><b>Pembeli</b><span class="m">Pengepul</span></button></div><input aria-label="Email atau No. HP" value="'+(s?'siti@contoh.id':'budi@hijaulestari.id')+'"><input type="password" aria-label="Kata sandi" value="rahasia123">',f:'<button class="pb" data-a="login:'+i+'">Masuk sebagai '+(s?'Penjual':'Pembeli')+'</button>'
+    }
+}
+function view(i) {
+    var p=T.ph[i];
+    return p.in?(p.role=='s'?seller():buyer()):login(i)
+}
+function paint(id,x) {
+    $(id).innerHTML='<div class="hd"><h3>'+x.t+'</h3></div><div class="bd">'+x.b+'</div><div class="ft">'+x.f+'</div>'
+}
+function render() {
+    var N=['Draft','Penawaran','Dipesan','Ditimbang','Disepakati','Dibayar','Selesai'];
+    $('#stg').innerHTML=N.map(function(n,i) {
+        return '<span class="'+(i<T.stage?'d':i==T.stage?'n':'')+'">'+n+'</span>'
+    }
+    ).join('')+'<button data-a="full">Reset ke login</button>';
+    paint('#p1',view(0));
+    paint('#p2',view(1));
+    [0,1].forEach(function(i) {
+        var p=T.ph[i];$('#h'+(i+1)).textContent='HP '+(i+1)+' · '+(p.in?(p.role=='s'?'Penjual · Siti Nurhaliza':'Pembeli · Budi, CV Hijau Lestari'):'belum masuk')
+    }
+    );
+    var h='<div class="c"><span class="k">Log transaksi (langsung)</span><ol>'+(T.log.length?T.log.slice(0,7).map(function(x) {
+        return '<li>'+x+'</li>'
+    }
+    ).join(''):'<li>Belum ada aktivitas. Masuk di kedua HP untuk mulai.</li>')+'</ol></div>';
+    if(T.stage==6)h+='<div class="c hl"><span class="k">Bukti MVP</span><ol><li>Penjual memasang penawaran '+fm(T.qty)+' L</li><li>Pembeli memesan ('+(T.bm=='jemput'?'dijemput':'diantar')+')</li><li>Berat aktual '+fm(T.w)+' L disepakati kedua pihak</li><li>'+rp(total())+' terbayar via '+T.pay+'</li><li>Kepuasan: penjual ★ '+T.rs+', pembeli ★ '+T.rb+'</li><li>'+fm(T.w)+' L minyak tidak terbuang ke lingkungan</li></ol></div>';
+    $('#info').innerHTML=h;
+}
+document.addEventListener('click',function(e) {
+    var el=e.target.closest('[data-a]');if(!el)return;var a=el.getAttribute('data-a'),p=a.split(':'); if(a=='q+')T.qty=Math.min(50,T.qty+1);else if(a=='q-')T.qty=Math.max(1,T.qty-1); else if(p[0]=='m')T.method=p[1];else if(p[0]=='bm')T.bm=p[1];else if(a=='ph')T.photo=!T.photo; else if(a=='list') {
+        T.stage=1;T.bv='list';T.w=T.qty;lg('Penjual memasang penawaran '+fm(T.qty)+' L')
+    }
+    else if(a=='cancel') {
+        T.stage=0;lg('Penjual membatalkan penawaran')
+    }
+    else if(a=='bdetail')T.bv='detail';else if(a=='bback')T.bv='list'; else if(a=='order') {
+        T.stage=2;lg('Pembeli memesan ('+T.bm+')')
+    }
+    else if(a=='weigh') {
+        T.stage=3;lg('Pembeli menimbang '+fm(T.w)+' L = '+rp(total()))
+    }
+    else if(a=='redo') {
+        T.stage=2;lg('Penjual meminta koreksi berat')
+    }
+    else if(a=='sconf') {
+        T.stage=4;lg('Penjual menyetujui berat '+fm(T.w)+' L')
+    }
+    else if(p[0]=='pay')T.pay=p[1]; else if(a=='dopay') {
+        T.paying=true;render();setTimeout(function() {
+            T.paying=false;T.stage=5;lg('Pembeli membayar '+rp(total())+' via '+T.pay);render()
+        }
+        ,900);return
+    }
+    else if(p[0]=='rs')T.rs=+p[1];else if(p[0]=='rb')T.rb=+p[1]; else if(a=='rsend') {
+        T.rsd=true;lg('Penjual menilai pembeli ★ '+T.rs)
+    }
+    else if(a=='rbsend') {
+        T.rbd=true;lg('Pembeli menilai penjual ★ '+T.rb)
+    }
+    else if(p[0]=='role') {
+        T.ph[+p[1]].role=p[2]
+    }
+    else if(p[0]=='login') {
+        var i=+p[1];T.ph[i].in=1;lg('HP '+(i+1)+' masuk sebagai '+(T.ph[i].role=='s'?'Penjual':'Pembeli'))
+    }
+    else if(a=='reset') {
+        var q=T.ph;T=D();T.ph=q
+    }
+    else if(a=='full') {
+        T=D()
+    }
+    if(T.stage==5&&T.rsd&&T.rbd) {
+        T.stage=6;lg('Transaksi selesai')
+    }
+    render();
+}
+);
+document.addEventListener('input',function(e) {
+    if(e.target.id!='w')return;var v=parseFloat(e.target.value.replace(',','.'));T.w=isNaN(v)?0:v; var pos=e.target.selectionStart;render();var w=$('#w');w.focus();w.setSelectionRange(pos,pos);
+}
+);
+render();
+    </script>
+</body>
+</html>
