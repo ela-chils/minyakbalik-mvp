@@ -22,3 +22,11 @@ Bentuk ini dipilih karena MinyakBalik sudah memiliki alur transaksi yang dapat d
 
 # Pembagian Kartu
 https://trello.com/b/Q0MRvu5A/minyakbalik
+
+# Definition of Done (DoD)
+Sebuah tugas dinyatakan selesai apabila:
+1. Fitur sesuai dengan tugas yang diberikan.
+2. Fitur dapat dijalankan tanpa error.
+3. Perubahan sudah di-commit dan di-push ke branch masing-masing.
+4. Pull Request sudah diperiksa oleh anggota lain.
+5. Perubahan sudah digabungkan ke branch utama (main).
