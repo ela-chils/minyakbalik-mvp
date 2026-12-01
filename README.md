@@ -4,3 +4,18 @@ Anggota Kelompok:
 2. Nur Laela Qodriyah 24.0504.0003
 3. Arsyadillah Fahran Daniswara 24.0504.0009
 4. Wiji Prasetyo 24.0504.0027
+
+# Asumsi Paling Berisiko
+Masyarakat bersedia menggunakan MinyakBalik untuk menjual minyak jelantah melalui sistem penjemputan atau pengantaran yang mudah dan praktis.
+
+# Bentuk MVP
+MVP yang digunakan adalah MVP Fungsional Satu Alur Utama.
+Bentuk ini dipilih karena MinyakBalik sudah memiliki alur transaksi yang dapat dicoba secara langsung, mulai dari penawaran minyak jelantah, pemilihan metode transaksi, penimbangan, konfirmasi, pembayaran simulasi, hingga pemberian rating.
+
+# Alur Utama MVP
+-Penjual memasang penawaran minyak jelantah.
+-Pembeli memilih penawaran.
+-Pembeli menentukan metode penjemputan atau pengantaran.
+-Penjual dan pembeli melakukan konfirmasi transaksi.
+-Pembayaran disimulasikan.
+-Kedua pihak memberikan rating.
