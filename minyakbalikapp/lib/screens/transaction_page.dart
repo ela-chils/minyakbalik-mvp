@@ -26,11 +26,21 @@ class _TransactionPageState extends State<TransactionPage> {
   static const Color teksMut = Color(0xFF4A5E50);
   static const Color garis = Color(0xFFDFE8DA);
 
-  // 0 = Timbang Minyak, 1 = Menunggu Penjual
+  static const List<String> _paymentMethods = [
+    'GoPay',
+    'OVO',
+    'DANA',
+    'Transfer Bank',
+  ];
+
+  // 0 = Timbang Minyak, 1 = Menunggu Penjual, 2 = Pembayaran
   int _step = 0;
 
   late double _actualWeight;
   late final TextEditingController _weightController;
+
+  String _selectedPay = 'GoPay';
+  bool _paying = false;
 
   @override
   void initState() {
@@ -82,14 +92,9 @@ class _TransactionPageState extends State<TransactionPage> {
   }
 
   void _simulateSellerApprove() {
-    // Nanti dihubungkan ke Step 3 (Pembayaran)
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Berat ${_fm(_actualWeight)} L disetujui. Siap lanjut ke pembayaran.',
-        ),
-      ),
-    );
+    setState(() {
+      _step = 2;
+    });
   }
 
   void _simulateSellerRevision() {
@@ -98,10 +103,38 @@ class _TransactionPageState extends State<TransactionPage> {
     });
   }
 
+  void _payNow() {
+    if (_paying) return;
+    setState(() => _paying = true);
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (!mounted) return;
+      setState(() {
+        _paying = false;
+      });
+      // Nanti dihubungkan ke Step 4 (Selesai)
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Pembayaran ${_rp(_total)} via $_selectedPay berhasil.',
+          ),
+        ),
+      );
+    });
+  }
+
+  String get _appBarTitle {
+    switch (_step) {
+      case 0:
+        return 'Timbang Minyak';
+      case 1:
+        return 'Menunggu Penjual';
+      default:
+        return 'Pembayaran';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isWaiting = _step == 1;
-
     return Scaffold(
       backgroundColor: krem,
       appBar: AppBar(
@@ -109,7 +142,7 @@ class _TransactionPageState extends State<TransactionPage> {
         foregroundColor: teksGelap,
         elevation: 0,
         title: Text(
-          isWaiting ? 'Menunggu Penjual' : 'Timbang Minyak',
+          _appBarTitle,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
       ),
@@ -119,12 +152,23 @@ class _TransactionPageState extends State<TransactionPage> {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
-              child: isWaiting ? _buildWaitingSellerStep() : _buildWeighStep(),
+              child: _buildCurrentStep(),
             ),
           ),
         ),
       ),
     );
+  }
+
+  Widget _buildCurrentStep() {
+    switch (_step) {
+      case 0:
+        return _buildWeighStep();
+      case 1:
+        return _buildWaitingSellerStep();
+      default:
+        return _buildPaymentStep();
+    }
   }
 
   Widget _buildWeighStep() {
@@ -364,6 +408,136 @@ class _TransactionPageState extends State<TransactionPage> {
                 ),
               ),
             ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPaymentStep() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: garis),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Minyak Jelantah · ${_fm(_actualWeight)} L',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: teksGelap,
+                    ),
+                  ),
+                  Text(
+                    'dari ${widget.sellerName}',
+                    style: const TextStyle(fontSize: 12, color: teksMut),
+                  ),
+                ],
+              ),
+              Text(
+                _rp(_total),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: hijau,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'Metode pembayaran',
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: teksMut,
+          ),
+        ),
+        const SizedBox(height: 8),
+        for (final method in _paymentMethods) ...[
+          InkWell(
+            onTap: () => setState(() => _selectedPay = method),
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: _selectedPay == method ? hijauMuda : Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: _selectedPay == method ? hijau : garis,
+                  width: _selectedPay == method ? 2 : 1.5,
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      method,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: teksGelap,
+                      ),
+                    ),
+                  ),
+                  if (_selectedPay == method)
+                    Container(
+                      width: 20,
+                      height: 20,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                        color: hijau,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Text(
+                        '✓',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 50,
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: _paying ? null : _payNow,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: hijau,
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: hijau.withValues(alpha: 0.45),
+              disabledForegroundColor: Colors.white.withValues(alpha: 0.75),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              elevation: 0,
+            ),
+            child: Text(
+              _paying ? 'Memproses…' : 'Bayar ${_rp(_total)}',
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
         ),
       ],
