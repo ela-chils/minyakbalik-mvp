@@ -26,6 +26,9 @@ class _TransactionPageState extends State<TransactionPage> {
   static const Color teksMut = Color(0xFF4A5E50);
   static const Color garis = Color(0xFFDFE8DA);
 
+  // 0 = Timbang Minyak, 1 = Menunggu Penjual
+  int _step = 0;
+
   late double _actualWeight;
   late final TextEditingController _weightController;
 
@@ -73,27 +76,41 @@ class _TransactionPageState extends State<TransactionPage> {
 
   void _submitWeight() {
     if (!_weightValid) return;
-    // Nanti dihubungkan ke Step 2 (Menunggu Penjual)
+    setState(() {
+      _step = 1;
+    });
+  }
+
+  void _simulateSellerApprove() {
+    // Nanti dihubungkan ke Step 3 (Pembayaran)
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Hasil timbang ${_fm(_actualWeight)} L (${_rp(_total)}) siap dikirim.',
+          'Berat ${_fm(_actualWeight)} L disetujui. Siap lanjut ke pembayaran.',
         ),
       ),
     );
   }
 
+  void _simulateSellerRevision() {
+    setState(() {
+      _step = 0;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isWaiting = _step == 1;
+
     return Scaffold(
       backgroundColor: krem,
       appBar: AppBar(
         backgroundColor: krem,
         foregroundColor: teksGelap,
         elevation: 0,
-        title: const Text(
-          'Timbang Minyak',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+        title: Text(
+          isWaiting ? 'Menunggu Penjual' : 'Timbang Minyak',
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
       ),
       body: SafeArea(
@@ -102,148 +119,254 @@ class _TransactionPageState extends State<TransactionPage> {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: hijauMuda,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: garis),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Pesanan dibuat',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            color: teksGelap,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Metode: ${widget.deliveryMethod == 'jemput' ? 'Dijemput ke lokasi penjual' : 'Diantar ke titik koleksi'}. Timbang minyak di lokasi, lalu masukkan berat aktual.',
-                          style: const TextStyle(fontSize: 12, color: teksMut),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: garis),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Berat aktual (Liter)',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: teksMut,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        TextField(
-                          controller: _weightController,
-                          textAlign: TextAlign.center,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w800,
-                            color: teksGelap,
-                          ),
-                          decoration: InputDecoration(
-                            filled: true,
-                            fillColor: Colors.white,
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 12,
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide:
-                                  const BorderSide(color: garis, width: 1.5),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide:
-                                  const BorderSide(color: hijau, width: 1.5),
-                            ),
-                          ),
-                          onChanged: _onWeightChanged,
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Perkiraan ${_fm(widget.estimatedQty)} L',
-                              style:
-                                  const TextStyle(fontSize: 12, color: teksMut),
-                            ),
-                            Text(
-                              _rp(_total),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w800,
-                                color: hijau,
-                              ),
-                            ),
-                          ],
-                        ),
-                        if (!_weightValid) ...[
-                          const SizedBox(height: 6),
-                          const Text(
-                            'Masukkan berat antara 0,1 hingga 50 Liter.',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Color(0xFFB3261E),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    height: 50,
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: _weightValid ? _submitWeight : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: hijau,
-                        foregroundColor: Colors.white,
-                        disabledBackgroundColor: hijau.withValues(alpha: 0.45),
-                        disabledForegroundColor:
-                            Colors.white.withValues(alpha: 0.75),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        elevation: 0,
-                      ),
-                      child: const Text(
-                        'Kirim Hasil Timbang',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              child: isWaiting ? _buildWaitingSellerStep() : _buildWeighStep(),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildWeighStep() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: hijauMuda,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: garis),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Pesanan dibuat',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: teksGelap,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Metode: ${widget.deliveryMethod == 'jemput' ? 'Dijemput ke lokasi penjual' : 'Diantar ke titik koleksi'}. Timbang minyak di lokasi, lalu masukkan berat aktual.',
+                style: const TextStyle(fontSize: 12, color: teksMut),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: garis),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Berat aktual (Liter)',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: teksMut,
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _weightController,
+                textAlign: TextAlign.center,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                style: const TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: teksGelap,
+                ),
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: garis, width: 1.5),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: hijau, width: 1.5),
+                  ),
+                ),
+                onChanged: _onWeightChanged,
+              ),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Perkiraan ${_fm(widget.estimatedQty)} L',
+                    style: const TextStyle(fontSize: 12, color: teksMut),
+                  ),
+                  Text(
+                    _rp(_total),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: hijau,
+                    ),
+                  ),
+                ],
+              ),
+              if (!_weightValid) ...[
+                const SizedBox(height: 6),
+                const Text(
+                  'Masukkan berat antara 0,1 hingga 50 Liter.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFFB3261E),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        SizedBox(
+          height: 50,
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: _weightValid ? _submitWeight : null,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: hijau,
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: hijau.withValues(alpha: 0.45),
+              disabledForegroundColor: Colors.white.withValues(alpha: 0.75),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              elevation: 0,
+            ),
+            child: const Text(
+              'Kirim Hasil Timbang',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWaitingSellerStep() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: hijauMuda,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: garis),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Hasil timbang terkirim',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: teksGelap,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '${_fm(_actualWeight)} L · ${_rp(_total)}. Menunggu ${widget.sellerName} menyetujui.',
+                style: const TextStyle(fontSize: 12, color: teksMut),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'Menunggu konfirmasi penjual',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12, color: teksMut),
+        ),
+        const SizedBox(height: 20),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: garis),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Simulasi sisi penjual (uji prototipe)',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: teksMut,
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 50,
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: _simulateSellerApprove,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: hijau,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: Text(
+                    'Penjual Setujui (${_fm(_actualWeight)} L)',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 46,
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: _simulateSellerRevision,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: hijau,
+                    side: const BorderSide(color: hijau, width: 1.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Penjual Minta Koreksi',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
