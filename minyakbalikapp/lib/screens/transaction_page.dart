@@ -33,7 +33,7 @@ class _TransactionPageState extends State<TransactionPage> {
     'Transfer Bank',
   ];
 
-  // 0 = Timbang Minyak, 1 = Menunggu Penjual, 2 = Pembayaran
+  // 0 = Timbang Minyak, 1 = Menunggu Penjual, 2 = Pembayaran, 3 = Selesai
   int _step = 0;
 
   late double _actualWeight;
@@ -110,15 +110,18 @@ class _TransactionPageState extends State<TransactionPage> {
       if (!mounted) return;
       setState(() {
         _paying = false;
+        _step = 3;
       });
-      // Nanti dihubungkan ke Step 4 (Selesai)
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Pembayaran ${_rp(_total)} via $_selectedPay berhasil.',
-          ),
-        ),
-      );
+    });
+  }
+
+  void _restartTransaction() {
+    setState(() {
+      _step = 0;
+      _actualWeight = widget.estimatedQty.toDouble();
+      _weightController.text = _fm(_actualWeight);
+      _selectedPay = 'GoPay';
+      _paying = false;
     });
   }
 
@@ -128,8 +131,10 @@ class _TransactionPageState extends State<TransactionPage> {
         return 'Timbang Minyak';
       case 1:
         return 'Menunggu Penjual';
-      default:
+      case 2:
         return 'Pembayaran';
+      default:
+        return 'Selesai';
     }
   }
 
@@ -166,8 +171,10 @@ class _TransactionPageState extends State<TransactionPage> {
         return _buildWeighStep();
       case 1:
         return _buildWaitingSellerStep();
-      default:
+      case 2:
         return _buildPaymentStep();
+      default:
+        return _buildCompletedStep();
     }
   }
 
@@ -537,6 +544,135 @@ class _TransactionPageState extends State<TransactionPage> {
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
               ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCompletedStep() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Column(
+          children: [
+            Container(
+              width: 60,
+              height: 60,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                color: hijau,
+                shape: BoxShape.circle,
+              ),
+              child: const Text(
+                '✓',
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Pembayaran berhasil & transaksi selesai',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: teksGelap,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              'Anda membayar ${_rp(_total)} via $_selectedPay',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12, color: teksMut),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              'ID #MB240901 · ${_fm(_actualWeight)} L · ${_rp(_total)}',
+              style: const TextStyle(fontSize: 12, color: teksMut),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: hijauMuda,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: garis),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Ringkasan Transaksi',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: teksMut,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '• Penjual: ${widget.sellerName}',
+                style: const TextStyle(fontSize: 13, color: teksMut),
+              ),
+              Text(
+                '• Berat aktual: ${_fm(_actualWeight)} L (${widget.deliveryMethod == 'jemput' ? 'dijemput' : 'diantar'})',
+                style: const TextStyle(fontSize: 13, color: teksMut),
+              ),
+              Text(
+                '• Pembayaran: ${_rp(_total)} via $_selectedPay',
+                style: const TextStyle(fontSize: 13, color: teksMut),
+              ),
+              Text(
+                '• ${_fm(_actualWeight)} L minyak tidak terbuang ke lingkungan',
+                style: const TextStyle(fontSize: 13, color: teksMut),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        SizedBox(
+          height: 46,
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: _restartTransaction,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: hijau,
+              side: const BorderSide(color: hijau, width: 1.5),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text(
+              'Ulangi simulasi',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 50,
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () =>
+                Navigator.of(context).popUntil((route) => route.isFirst),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: hijau,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              elevation: 0,
+            ),
+            child: const Text(
+              'Kembali ke Beranda',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
             ),
           ),
         ),
