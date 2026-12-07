@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'transaction_page.dart';
 
 class BuyerPage extends StatelessWidget {
   const BuyerPage({super.key});
@@ -20,13 +20,11 @@ class BuyerPage extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             // Kolom pencarian lokasi
             TextField(
               decoration: InputDecoration(
@@ -55,80 +53,89 @@ class BuyerPage extends StatelessWidget {
 
             const SizedBox(height: 14),
 
-            // Kartu penawaran
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: const Color(0xFFDFE8DA),
-                ),
-              ),
-
-              child: Row(
-                children: [
-
-                  // Ikon minyak
-                  Container(
-                    width: 65,
-                    height: 65,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEAF5E8),
-                      borderRadius: BorderRadius.circular(12),
+            // Kartu penawaran (klik langsung ke TransactionPage)
+            InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const TransactionPage(
+                      estimatedQty: 5,
+                      deliveryMethod: 'jemput',
+                      sellerName: 'Siti Nurhaliza',
                     ),
-                    child: const Icon(
-                      Icons.oil_barrel_rounded,
-                      size: 38,
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: const Color(0xFFDFE8DA),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    // Ikon minyak
+                    Container(
+                      width: 65,
+                      height: 65,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEAF5E8),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.oil_barrel_rounded,
+                        size: 38,
+                        color: hijau,
+                      ),
+                    ),
+
+                    const SizedBox(width: 14),
+
+                    // Informasi minyak
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Minyak Jelantah 5 Liter',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 5),
+                          Text(
+                            'Rp25.000',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: hijau,
+                            ),
+                          ),
+                          SizedBox(height: 5),
+                          Text(
+                            '0,8 km · ★ 4,8 · Siti Nurhaliza',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: Color(0xFF4A5E50),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const Icon(
+                      Icons.arrow_forward_ios,
+                      size: 17,
                       color: hijau,
                     ),
-                  ),
-
-                  const SizedBox(width: 14),
-
-                  // Informasi minyak
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Minyak Jelantah 5 Liter',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-
-                        SizedBox(height: 5),
-
-                        Text(
-                          'Rp25.000',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: hijau,
-                          ),
-                        ),
-
-                        SizedBox(height: 5),
-
-                        Text(
-                          '0,8 km · ★ 4,8 · Siti Nurhaliza',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: Color(0xFF4A5E50),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const Icon(
-                    Icons.arrow_forward_ios,
-                    size: 17,
-                    color: hijau,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
