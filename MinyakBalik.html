@@ -1,568 +1,322 @@
 <!doctype html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>MinyakBalik – Prototipe Penjual &amp; Pembeli</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-:root {
-    --bg:#F5F4EC;
-    --card:#fff;
-    --ink:#16301f;
-    --mut:#4a5e50;
-    --line:#dfe8da;
-    --g:#236B3B;
-    --gl:#EAF5E8;
-    --on:#fff;
-    --star:#9A6700;
-    box-sizing:border-box;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px)
-}
-@media (prefers-color-scheme:dark) {
-    :root:not([data-theme="light"]) {
-        --bg:#0f160e;
-        --card:#172218;
-        --ink:#e8efe5;
-        --mut:#a9b9ad;
-        --line:#2b3a2d;
-        --g:#65A765;
-        --gl:#1f3322;
-        --on:#0e1a10;
-        --star:#E8C25A
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#236B3B">
+  <title>MinyakBalik — Simulasi Transaksi Minyak Jelantah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg:#f5f4ec; --card:#fff; --ink:#16301f; --muted:#647568;
+      --line:#dfe8da; --green:#236b3b; --green-dark:#18532c;
+      --green-light:#eaf5e8; --gold:#a87508; --danger:#b42318;
+      --shadow:0 12px 32px rgba(22,48,31,.08);
+      font-family:"Plus Jakarta Sans",system-ui,sans-serif;
     }
-}
-:root[data-theme="dark"] {
-    --bg:#0f160e;
-    --card:#172218;
-    --ink:#e8efe5;
-    --mut:#a9b9ad;
-    --line:#2b3a2d;
-    --g:#65A765;
-    --gl:#1f3322;
-    --on:#0e1a10;
-    --star:#E8C25A
-}
-html {
-    scroll-padding-top:env(safe-area-inset-top,0px)
-}
-* {
-    box-sizing:border-box
-}
-body {
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font:14px/1.45 'Plus Jakarta Sans',system-ui,sans-serif
-}
-.top {
-    max-width:900px;
-    margin:0 auto;
-    padding:20px 16px 0
-}
-.top h1 {
-    margin:0;
-    font-size:22px;
-    color:var(--g)
-}
-.top p {
-    margin:2px 0 12px;
-    color:var(--mut);
-    font-size:13px
-}
-.stg {
-    display:flex;
-    gap:6px;
-    flex-wrap:wrap;
-    align-items:center
-}
-.stg span {
-    padding:5px 11px;
-    border-radius:20px;
-    background:var(--gl);
-    color:var(--mut);
-    font-size:12px;
-    font-weight:700
-}
-.stg span.d {
-    color:var(--g)
-}
-.stg span.n {
-    background:var(--g);
-    color:var(--on)
-}
-.stg button {
-    margin-left:auto;
-    min-height:44px;
-    padding:0 14px;
-    border-radius:12px;
-    border:1.5px solid var(--g);
-    background:none;
-    color:var(--g);
-    font:700 13px 'Plus Jakarta Sans',sans-serif;
-    cursor:pointer
-}
-.wrap {
-    display:flex;
-    gap:32px;
-    justify-content:center;
-    flex-wrap:wrap;
-    padding:16px
-}
-.col {
-    width:360px;
-    max-width:100%
-}
-.col>h2 {
-    margin:0 0 8px;
-    font-size:14px;
-    text-align:center;
-    color:var(--mut)
-}
-.ph {
-    height:700px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:28px;
-    display:flex;
-    flex-direction:column;
-    overflow:hidden
-}
-.hd {
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:14px 16px 8px
-}
-.hd h3 {
-    flex:1;
-    margin:0;
-    font-size:17px
-}
-.bd {
-    flex:1;
-    overflow:auto;
-    padding:10px 16px;
-    display:flex;
-    flex-direction:column;
-    gap:12px
-}
-.ft {
-    padding:12px 16px 16px;
-    border-top:1px solid var(--line);
-    display:flex;
-    flex-direction:column;
-    gap:6px
-}
-.c {
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:12px;
-    background:var(--card)
-}
-.k {
-    font-size:12px;
-    font-weight:700;
-    color:var(--mut);
-    display:block;
-    margin-bottom:6px
-}
-.m {
-    font-size:12px;
-    color:var(--mut)
-}
-.t {
-    font-weight:800
-}
-.r {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px
-}
-.pb,.sb {
-    height:50px;
-    border-radius:12px;
-    font:800 15px 'Plus Jakarta Sans',sans-serif;
-    width:100%;
-    cursor:pointer;
-    border:0;
-    background:var(--g);
-    color:var(--on)
-}
-.sb {
-    background:none;
-    border:1.5px solid var(--g);
-    color:var(--g);
-    height:46px
-}
-.pb:disabled {
-    opacity:.45;
-    cursor:not-allowed
-}
-.o {
-    flex:1;
-    position:relative;
-    text-align:left;
-    border:1.5px solid var(--line);
-    background:var(--card);
-    border-radius:14px;
-    padding:12px;
-    min-height:60px;
-    font:inherit;
-    color:inherit;
-    cursor:pointer
-}
-.o.on {
-    border:2px solid var(--g);
-    background:var(--gl)
-}
-.o.on::after {
-    content:'✓';
-    position:absolute;
-    top:8px;
-    right:8px;
-    width:20px;
-    height:20px;
-    border-radius:50%;
-    background:var(--g);
-    color:var(--on);
-    font-size:12px;
-    line-height:20px;
-    text-align:center
-}
-.o b {
-    display:block
-}
-input {
-    width:100%;
-    height:48px;
-    border:1.5px solid var(--line);
-    border-radius:12px;
-    background:var(--card);
-    color:var(--ink);
-    padding:0 14px;
-    font:600 15px 'Plus Jakarta Sans',sans-serif
-}
-.tg {
-    display:inline-block;
-    background:var(--gl);
-    color:var(--g);
-    border-radius:20px;
-    padding:5px 11px;
-    font-weight:700;
-    font-size:12px
-}
-.th {
-    width:60px;
-    height:60px;
-    border-radius:12px;
-    background:var(--bg);
-    display:grid;
-    place-items:center;
-    flex:none
-}
-.q {
-    width:44px;
-    height:44px;
-    border-radius:12px;
-    border:0;
-    background:var(--gl);
-    color:var(--g);
-    font:800 22px 'Plus Jakarta Sans',sans-serif;
-    cursor:pointer
-}
-.sr {
-    border:0;
-    background:none;
-    font-size:30px;
-    cursor:pointer;
-    min-width:44px;
-    min-height:44px;
-    padding:0 2px
-}
-.ok {
-    width:60px;
-    height:60px;
-    border-radius:50%;
-    background:var(--g);
-    color:var(--on);
-    display:grid;
-    place-items:center;
-    font-size:30px;
-    font-weight:800;
-    margin:0 auto
-}
-.ctr {
-    text-align:center
-}
-.hl {
-    background:var(--gl)
-}
-.info {
-    max-width:760px;
-    margin:0 auto;
-    padding:0 16px 24px;
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap
-}
-.info .c {
-    flex:1;
-    min-width:280px
-}
-.info ol {
-    margin:6px 0 0;
-    padding-left:18px;
-    font-size:13px;
-    color:var(--mut)
-}
-    </style>
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-size:14px; line-height:1.5; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    button:focus-visible,input:focus-visible { outline:3px solid #9acb9d; outline-offset:2px; }
+    .top { max-width:980px; margin:auto; padding:24px 18px 0; }
+    .brand-row { display:flex; align-items:center; gap:12px; }
+    .brand-mark { width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:var(--green-light); font-size:25px; }
+    h1 { margin:0; color:var(--green); font-size:clamp(22px,4vw,28px); letter-spacing:-.7px; }
+    .subtitle { margin:4px 0 16px; color:var(--muted); }
+    .toolbar { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .step { padding:6px 11px; border-radius:99px; background:#e8eee5; color:var(--muted); font-size:11px; font-weight:800; }
+    .step.done { background:#dceedd; color:var(--green); }
+    .step.current { background:var(--green); color:white; }
+    .reset-all { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--green); border-radius:11px; padding:9px 13px; font-weight:800; }
+    .workspace { display:flex; justify-content:center; align-items:flex-start; gap:28px; flex-wrap:wrap; padding:22px 16px; }
+    .phone-column { width: min(390px,100%); }
+    .phone-label { margin:0 0 9px; text-align:center; color:var(--muted); font-size:13px; font-weight:800; }
+    .phone { height:720px; max-height:calc(100dvh - 150px); min-height:590px; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:28px; background:var(--card); box-shadow:var(--shadow); }
+    .phone-head { min-height:62px; display:flex; align-items:center; gap:10px; padding:12px 17px; border-bottom:1px solid var(--line); }
+    .phone-head h2 { flex:1; margin:0; font-size:16px; }
+    .avatar { width:34px; height:34px; display:grid; place-items:center; border-radius:12px; background:var(--green-light); }
+    .phone-body { flex:1; overflow:auto; padding:16px; display:flex; flex-direction:column; gap:12px; }
+    .phone-foot { display:flex; flex-direction:column; gap:8px; padding:13px 16px 16px; border-top:1px solid var(--line); background:var(--card); }
+    .card { padding:13px; border:1px solid var(--line); border-radius:15px; background:var(--card); }
+    .soft { background:var(--green-light); border-color:transparent; }
+    .muted { color:var(--muted); font-size:12px; }
+    .eyebrow { display:block; margin-bottom:6px; color:var(--muted); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.45px; }
+    .strong { font-weight:800; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .row-start { display:flex; align-items:center; gap:12px; }
+    .bottle { width:55px; height:55px; display:grid; place-items:center; flex:none; border-radius:13px; background:#f7f3df; font-size:28px; }
+    .price { color:var(--green); font-size:19px; font-weight:800; }
+    .primary,.secondary,.choice { width:100%; border-radius:12px; font-weight:800; transition:.15s ease; }
+    .primary { min-height:48px; border:0; background:var(--green); color:white; padding:11px 14px; }
+    .primary:hover { background:var(--green-dark); }
+    .primary:disabled { opacity:.45; cursor:not-allowed; }
+    .secondary { min-height:44px; border:1.5px solid var(--green); background:transparent; color:var(--green); padding:9px 14px; }
+    .choice-row { display:flex; gap:9px; }
+    .choice { min-height:68px; padding:11px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); text-align:left; }
+    .choice.selected { border:2px solid var(--green); background:var(--green-light); }
+    .choice strong,.choice span { display:block; }
+    .choice span { margin-top:3px; color:var(--muted); font-size:11px; font-weight:500; }
+    .field { width:100%; min-height:47px; padding:10px 13px; border:1.5px solid var(--line); border-radius:11px; background:var(--card); color:var(--ink); }
+    .counter { width:43px; height:43px; border:0; border-radius:11px; background:var(--green-light); color:var(--green); font-size:22px; font-weight:800; }
+    .tag { display:inline-flex; padding:5px 9px; border-radius:99px; background:var(--green-light); color:var(--green); font-size:11px; font-weight:800; }
+    .success-icon { width:58px; height:58px; margin:3px auto 0; display:grid; place-items:center; border-radius:50%; background:var(--green); color:white; font-size:29px; font-weight:800; }
+    .center { text-align:center; }
+    .stars { display:flex; justify-content:center; gap:4px; margin:8px 0 12px; }
+    .star { border:0; background:none; color:#d7dfd5; font-size:31px; padding:0 2px; }
+    .star.active { color:var(--gold); }
+    .empty { padding:32px 12px; text-align:center; }
+    .notice { padding:11px 12px; border-radius:12px; background:#fff7e6; color:#78520b; font-size:12px; }
+    .error { min-height:17px; color:var(--danger); font-size:11px; }
+    .info { max-width:820px; margin:0 auto; padding:0 16px 28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    .info ol { margin:6px 0 0; padding-left:19px; color:var(--muted); font-size:12px; }
+    .log-item { margin:4px 0; }
+    @media(max-width:420px) { .top { padding:17px 13px 0; } .workspace { padding:16px 10px; } .phone { border-radius:22px; height:690px; } .reset-all { margin-left:0; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
 </head>
 <body>
-    <div class="top">
-        <h1>MinyakBalik</h1>
-        <p>Masuk dulu di tiap HP dan pilih peran Penjual atau Pembeli. Setelah itu aksi di satu HP langsung muncul di HP lainnya.</p>
-        <div class="stg" id="stg"></div>
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">♻️</div>
+      <div><h1>MinyakBalik</h1><div class="muted">Kumpulkan. Transaksikan. Daur Ulang.</div></div>
     </div>
+    <p class="subtitle">Simulasi alur transaksi antara penjual dan pembeli dalam dua tampilan perangkat.</p>
+    <div class="toolbar" id="progress" aria-label="Tahapan transaksi"></div>
+  </header>
 
-    <div class="wrap">
-        <div class="col">
-            <h2 id="h1"></h2>
-            <div class="ph" id="p1"></div>
-        </div>
-        <div class="col">
-            <h2 id="h2"></h2>
-            <div class="ph" id="p2"></div>
-        </div>
-    </div>
+  <main class="workspace">
+    <section class="phone-column">
+      <h2 class="phone-label" id="label-0">Perangkat Penjual</h2>
+      <div class="phone" id="phone-0"></div>
+    </section>
+    <section class="phone-column">
+      <h2 class="phone-label" id="label-1">Perangkat Pembeli</h2>
+      <div class="phone" id="phone-1"></div>
+    </section>
+  </main>
+  <section class="info" id="summary" aria-live="polite"></section>
 
-    <div class="info" id="info"></div>
+<script>
+"use strict";
 
-    <script>
-var D=function() {
-    return {
-        stage:0,qty:5,method:'jemput',photo:false,bv:'list',bm:'jemput',w:4.8,pay:'GoPay',paying:false,rs:0,rb:0,rsd:false,rbd:false,log:[],ph:[ {
-            in:0,role:'s'
-        }
-        , {
-            in:0,role:'b'
-        }
-        ]
-    }
+const PRICE_PER_LITER = 5000;
+const $ = (selector) => document.querySelector(selector);
+const initialState = () => ({
+  stage: 0, quantity: 5, method: "pickup",
+  actualWeight: 4.8, payment: "GoPay", paying: false,
+  sellerRating: 0, buyerRating: 0, sellerRated: false, buyerRated: false,
+  sellerLoggedIn: false, buyerLoggedIn: false,
+  sellerRole: "seller", buyerRole: "buyer", offerPhoto: false,
+  search: "", events: []
+});
+let state = initialState();
+
+const money = (value) => "Rp" + Math.round(value).toLocaleString("id-ID");
+const decimal = (value) => String(value).replace(".", ",");
+const total = () => state.actualWeight * PRICE_PER_LITER;
+const validWeight = () => Number.isFinite(state.actualWeight) && state.actualWeight > 0 && state.actualWeight <= 50;
+const logEvent = (message) => state.events.unshift(message);
+
+function bottle() {
+  return '<div class="bottle" aria-hidden="true">🧴</div>';
 }
-;
-var T=D(),PRICE=5000;
-var $=function(q) {
-    return document.querySelector(q)
+function card(content, extra = "") {
+  return `<div class="card ${extra}">${content}</div>`;
 }
-;
-var rp=function(n) {
-    return 'Rp'+Math.round(n).toLocaleString('id-ID')
+function button(label, action, kind = "primary", disabled = false) {
+  return `<button class="${kind}" data-action="${action}" ${disabled ? "disabled" : ""}>${label}</button>`;
 }
-;
-var fm=function(n) {
-    return String(n).replace('.',',')
+function choice(label, description, action, selected) {
+  return `<button class="choice ${selected ? "selected" : ""}" data-action="${action}" aria-pressed="${selected}"><strong>${label}</strong><span>${description}</span></button>`;
 }
-;
-var lg=function(x) {
-    T.log.unshift(x)
+function offerCard() {
+  return card(`<div class="row-start">${bottle()}<div style="flex:1;min-width:0"><div class="strong">Minyak Jelantah ${decimal(state.quantity)} Liter</div><div class="price">${money(state.quantity * PRICE_PER_LITER)}</div><div class="muted">Estimasi · Rp5.000/liter</div></div></div><p class="muted">Metode penyerahan: ${state.method === "pickup" ? "Pembeli mengambil di lokasi penjual" : "Penjual mengantar ke alamat pembeli"}</p>`);
 }
-;
-var bot=function(w,h) {
-    return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 40 56" aria-hidden="true"><rect x="14" width="12" height="7" rx="2" fill="#236B3B"/><path d="M14 8h12v5c0 3 8 5 8 12v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V25c0-7 8-9 8-12z" fill="#E8C25A"/><rect x="11" y="28" width="18" height="14" rx="2" fill="#fff" opacity=".75"/></svg>'
+function successBlock(title, description) {
+  return `<div class="center"><div class="success-icon" aria-hidden="true">✓</div><h3>${title}</h3><p class="muted">${description}</p></div>`;
 }
-;
-var stars=function(n,k) {
-    var s='';
-    for(var i=1;i<=5;i++)s+='<button class="sr" data-a="'+k+':'+i+'" aria-label="'+i+' bintang" aria-pressed="'+(n>=i)+'" style="color:'+(n>=i?'var(--star)':'var(--line)')+'">★</button>';
-    return s
+function ratingBlock(target) {
+  const isSeller = target === "seller";
+  const rating = isSeller ? state.sellerRating : state.buyerRating;
+  const sent = isSeller ? state.sellerRated : state.buyerRated;
+  const title = isSeller ? "Nilai pembeli" : "Nilai penjual";
+  const action = isSeller ? "send-seller-rating" : "send-buyer-rating";
+  if (sent) return card(`<div class="center"><div class="strong">${title}</div><div class="price">★ ${rating}/5</div><div class="muted">Rating berhasil dikirim</div></div>`);
+  return card(`<div class="center"><div class="strong">${title}</div><div class="stars" role="group" aria-label="Pilih rating">${[1,2,3,4,5].map(n => `<button class="star ${rating >= n ? "active" : ""}" data-action="rate:${target}:${n}" aria-label="${n} bintang" aria-pressed="${rating >= n}">★</button>`).join("")}</div>${button("Kirim rating", action, "primary", rating === 0)}</div>`);
 }
-;
-var wait=function(x) {
-    return '<div class="m ctr">'+x+'</div>'
+
+function loginView(device) {
+  const seller = device === 0;
+  return {
+    title: "Selamat datang",
+    body: `<div class="center" style="padding:12px 0 18px"><div style="font-size:38px">♻️</div><div class="strong" style="font-size:23px;color:var(--green)">MinyakBalik</div><div class="muted">Satu langkah kecil untuk lingkungan yang lebih baik.</div></div>
+      ${card(`<label class="eyebrow" for="email-${device}">Email</label><input class="field" id="email-${device}" type="email" value="${seller ? "siti@contoh.id" : "budi@hijaulestari.id"}" autocomplete="email"><label class="eyebrow" for="password-${device}" style="margin-top:12px">Kata sandi</label><input class="field" id="password-${device}" type="password" value="contohsaja" autocomplete="current-password">`)}
+      <div class="notice">Ini hanya simulasi antarmuka. Data login tidak dikirim atau disimpan ke server.</div>`,
+    footer: button(`Masuk sebagai ${seller ? "Penjual" : "Pembeli"}`, `login:${device}`)
+  };
 }
-;
-var offer=function() {
-    return '<div class="c r"><div class="th">'+bot(28,40)+'</div><div style="flex:1"><div class="t">Minyak Jelantah '+fm(T.qty)+' Liter</div><div class="m">Perkiraan '+rp(T.qty*PRICE)+' · '+(T.method=='jemput'?'Dijemput pembeli':'Antar sendiri')+'</div></div></div>'
+
+function sellerView() {
+  switch (state.stage) {
+    case 0:
+      return {
+        title: "Jual Minyak Jelantah",
+        body: `<div class="center"><div style="font-size:34px">🛢️</div><div class="strong">Buat penawaran minyakmu</div><p class="muted">Lengkapi informasi minyak jelantah yang ingin dijual.</p></div>
+          <button class="choice" style="width:100%;text-align:center" data-action="photo"><strong>${state.offerPhoto ? "✓ Foto contoh ditambahkan" : "＋ Tambahkan foto"}</strong><span>Simulasi lampiran foto produk</span></button>
+          ${card(`<label class="eyebrow">Jumlah minyak (liter)</label><div class="row"><button class="counter" data-action="quantity:-1" aria-label="Kurangi jumlah">−</button><strong style="font-size:23px">${decimal(state.quantity)} Liter</strong><button class="counter" data-action="quantity:1" aria-label="Tambah jumlah">+</button></div><p class="muted">Estimasi harga <b style="color:var(--green)">${money(state.quantity * PRICE_PER_LITER)}</b> · Rp5.000/liter</p>`)}
+          <div><span class="eyebrow">Metode penyerahan (ditentukan penjual)</span><div class="choice-row">${choice("Diambil pembeli","Pembeli mengambil minyak di lokasi penjual","method:pickup",state.method === "pickup")}${choice("Diantar penjual","Penjual mengantar ke alamat pembeli","method:delivery",state.method === "delivery")}</div></div>
+          <div class="notice">Pembeli tidak mengubah metode penyerahan. Pembeli akan melihat metode yang ditetapkan penjual sebelum memesan.</div>
+          <div class="notice">Harga akhir dihitung berdasarkan berat aktual dan disetujui kedua pihak.</div>`,
+        footer: button("Pasang penawaran", "publish")
+      };
+    case 1:
+      return { title:"Penawaran Aktif", body:offerCard()+card('<div class="strong">✓ Penawaran berhasil dipasang</div><p class="muted">Penawaran tersedia untuk dilihat pembeli.</p>',"soft"), footer:button("Batalkan penawaran","cancel","secondary") };
+    case 2:
+      return { title:"Pesanan Masuk", body:card('<div class="strong">Pesanan baru dari Budi</div><p class="muted">CV Hijau Lestari mengajukan pesanan.</p>',"soft")+offerCard()+card(`<span class="eyebrow">Metode penyerahan</span><b>${state.method === "pickup" ? "Pembeli mengambil di lokasi penjual" : "Penjual mengantar ke alamat pembeli"}</b><p class="muted">Metode ini sudah ditentukan penjual saat memasang penawaran.</p>`), footer:'<div class="muted">Lakukan penyerahan minyak sesuai metode yang tertera, lalu timbang bersama.</div>' };
+    case 3:
+      return { title:"Konfirmasi Berat", body:card(`<span class="eyebrow">Hasil timbang dari pembeli</span><div class="price" style="font-size:29px">${decimal(state.actualWeight)} Liter</div><div class="muted">Perkiraan awal ${decimal(state.quantity)} Liter</div>`)+card(`<div class="row"><span class="muted">${decimal(state.actualWeight)} L × Rp5.000</span><b class="price">${money(total())}</b></div>`,"soft"), footer:button(`Setujui berat · ${money(total())}`,"approve")+button("Minta timbang ulang","redo","secondary") };
+    case 4:
+      return { title:"Menunggu Pembayaran", body:card('<div class="strong">Berat telah disepakati ✓</div><p class="muted">Pembeli dapat melanjutkan pembayaran.</p>',"soft")+offerCard()+card(`<div class="row"><span class="muted">Total disepakati</span><b class="price">${money(total())}</b></div>`), footer:'<div class="muted center">Menunggu pembayaran dari pembeli…</div>' };
+    case 5:
+      return { title:"Pembayaran Berhasil", body:card('<div class="strong">Pembayaran pembeli berhasil ✓</div><p class="muted">Dana sedang ditahan sementara di sistem MinyakBalik. Dana belum diteruskan sampai pembeli mengonfirmasi minyak diterima.</p>',"soft")+card(`<div class="row"><span class="muted">Nilai transaksi</span><b class="price">${money(total())}</b></div><div class="muted" style="margin-top:6px">Metode pembayaran: ${state.payment}</div>`), footer:'<div class="muted center">Menunggu konfirmasi penerimaan dari pembeli…</div>' };
+    case 6:
+      return { title:"Dana Diteruskan", body:successBlock("Transaksi terkonfirmasi",`Dana ${money(total())} diteruskan kepada penjual setelah pembeli mengonfirmasi penerimaan.`)+ratingBlock("seller"), footer:state.sellerRated?'<div class="muted center">Menunggu pembeli memberikan rating.</div>':"" };
+    default:
+      return { title:"Transaksi Selesai", body:successBlock("Transaksi selesai",`${decimal(state.actualWeight)} liter minyak berhasil ditransaksikan.`)+card(`<div class="row"><span class="muted">Rating pembeli</span><b>★ ${state.buyerRating}/5</b></div>`), footer:button("Ulangi simulasi","reset","secondary") };
+  }
 }
-;
-var total=function() {
-    return T.w*PRICE
+
+function buyerView() {
+  switch (state.stage) {
+    case 0:
+      return { title:"Cari Minyak Jelantah", body:`<label class="eyebrow" for="location">Lokasi pencarian</label><input id="location" class="field" placeholder="Masukkan kecamatan atau lokasi"><div class="empty">${bottle()}<div class="strong">Belum ada penawaran</div><p class="muted">Penawaran akan muncul setelah penjual memasang minyak jelantah.</p></div>`, footer:"" };
+    case 1:
+      if (state.buyerScreen === "detail") {
+        return { title:"Detail Penawaran", body:offerCard()+card('<div class="row"><span class="muted">Penjual</span><b>Siti Nurhaliza</b></div><div class="row" style="margin-top:9px"><span class="muted">Lokasi</span><b>0,8 km dari kamu</b></div><div class="row" style="margin-top:9px"><span class="muted">Rating</span><b>★ 4,8</b></div>')+card(`<span class="eyebrow">Metode penyerahan dari penjual</span><b>${state.method === "pickup" ? "Pembeli mengambil di lokasi penjual" : "Penjual mengantar ke alamat pembeli"}</b><p class="muted">Metode ini ditentukan oleh penjual dan tidak dapat diubah oleh pembeli.</p>`)+card('<b>Informasi harga</b><p class="muted">Harga akhir dihitung berdasarkan berat aktual setelah penimbangan dan persetujuan kedua pihak.</p>',"soft"), footer:button("Pesan sekarang","order")+button("Kembali ke daftar","back-list","secondary") };
+      }
+      return { title:"Cari Minyak Jelantah", body:`<label class="eyebrow" for="search-offer">Cari penawaran</label><input class="field" id="search-offer" placeholder="Cari nama produk atau penjual" value="${escapeHtml(state.search)}"><div class="muted">1 penawaran tersedia</div><button class="choice" style="width:100%" data-action="detail"><div class="row-start">${bottle()}<div style="text-align:left"><strong>Minyak Jelantah ${decimal(state.quantity)} Liter</strong><div class="price">${money(state.quantity * PRICE_PER_LITER)}</div><span>0,8 km · ★ 4,8 · Siti Nurhaliza</span></div></div></button>`, footer:"" };
+    case 2:
+      return { title:"Penimbangan Minyak", body:card(`<div class="strong">Pesanan berhasil dibuat</div><p class="muted">${state.method === "pickup" ? "Silakan ambil minyak di lokasi penjual." : "Penjual akan mengantar minyak ke alamat pembeli."} Setelah minyak diserahkan, lakukan penimbangan bersama.</p>`,"soft")+card(`<label class="eyebrow" for="actual-weight">Berat aktual setelah penimbangan (liter)</label><input class="field" id="actual-weight" type="number" min="0.1" max="50" step="0.1" value="${decimal(state.actualWeight)}" style="font-size:24px;font-weight:800;text-align:center"><div class="error" id="weight-error">${validWeight()?"":"Masukkan berat lebih dari 0 dan maksimal 50 liter."}</div><div class="row"><span class="muted">Estimasi pembayaran</span><b class="price">${money(total())}</b></div>`), footer:button("Kirim hasil timbang","submit-weight", "primary",!validWeight()) };
+    case 3:
+      return { title:"Menunggu Persetujuan", body:card('<div class="strong">Hasil timbang terkirim ✓</div><p class="muted">Menunggu penjual menyetujui hasil penimbangan.</p>',"soft")+card(`<div class="row"><span class="muted">Berat aktual</span><b>${decimal(state.actualWeight)} L</b></div><div class="row" style="margin-top:8px"><span class="muted">Perkiraan total</span><b class="price">${money(total())}</b></div>`), footer:'<div class="muted center">Menunggu konfirmasi penjual…</div>' };
+    case 4:
+      return { title:"Pembayaran", body:card(`<div class="row"><div><b>Minyak Jelantah</b><div class="muted">Siti Nurhaliza · ${decimal(state.actualWeight)} L</div></div><b class="price">${money(total())}</b></div>`)+`<span class="eyebrow">Pilih metode pembayaran</span>${["GoPay","OVO","DANA","Transfer Bank"].map(name=>choice(name,name==="Transfer Bank"?"Pembayaran melalui rekening bank":"Dompet digital","payment:"+name,state.payment===name)).join("")}`+card('<div class="notice">Simulasi pembayaran di dalam aplikasi. Pada produk nyata, pembayaran perlu dihubungkan ke payment gateway dan mekanisme penahanan dana yang aman.</div>'), footer:button(state.paying?"Memproses pembayaran…":`Bayar ${money(total())}`,"pay", "primary",state.paying) };
+    case 5:
+      return { title:"Pembayaran Berhasil", body:successBlock("Pembayaran berhasil",`Pembayaran ${money(total())} melalui ${state.payment} berhasil diproses.`)+card('<div class="notice">Dana ditahan sementara oleh sistem MinyakBalik. Setelah minyak diterima dan kamu mengonfirmasi pesanan, dana akan diteruskan kepada penjual.</div>',"soft"), footer:button("Konfirmasi minyak diterima","confirm-received") };
+    case 6:
+      return { title:"Konfirmasi Penerimaan", body:successBlock("Minyak diterima",`Kamu mengonfirmasi ${decimal(state.actualWeight)} liter minyak telah diterima. Dana diteruskan kepada penjual.`)+ratingBlock("buyer"), footer:state.buyerRated?'<div class="muted center">Menunggu penjual memberikan rating.</div>':"" };
+    default:
+      return { title:"Transaksi Selesai", body:successBlock("Terima kasih!",`${decimal(state.actualWeight)} liter minyak berhasil disalurkan.`)+card(`<div class="row"><span class="muted">Rating penjual</span><b>★ ${state.sellerRating}/5</b></div>`), footer:button("Ulangi simulasi","reset","secondary") };
+  }
 }
-;
-var wOk=function() {
-    return T.w>0&&T.w<=50
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[char]));
 }
-;
-var rate=function(who,n,k,done,send) {
-    return '<div class="c ctr"><div class="t">'+who+'</div>'+(done?'<div class="t" style="color:var(--star);font-size:22px">★ '+n+'/5</div><div class="m">Rating terkirim</div>':'<div>'+stars(n,k)+'</div><button class="pb" data-a="'+send+'"'+(n?'':' disabled')+'>Kirim rating</button>')+'</div>'
-}
-;
-var paidBox=function(who) {
-    return '<div class="ctr"><div class="ok" aria-hidden="true">✓</div><div class="t" style="font-size:18px;margin-top:8px">Pembayaran berhasil</div><div class="m">'+(who=='s'?'Anda menerima ':'Anda membayar ')+rp(total())+' via '+T.pay+'</div></div>'
-}
-;
-var done=function(who) {
-    return '<div class="ctr"><div class="ok" aria-hidden="true">✓</div><div class="t" style="font-size:18px;margin-top:8px">Transaksi selesai</div><div class="m">ID #MB240901 · '+fm(T.w)+' L · '+rp(total())+'</div></div><div class="c ctr"><div class="m">'+(who=='s'?'Rating dari pembeli':'Rating dari penjual')+'</div><div class="t" style="color:var(--star);font-size:24px">★ '+(who=='s'?T.rb:T.rs)+'/5</div></div>'
-}
-;
-function seller() {
-    var s=T.stage;
-    if(s==0)return {
-        t:'Jual Minyak Jelantah',b:'<button class="c" data-a="ph" style="width:100%;height:96px;border:2px dashed var(--g);background:var(--gl);color:var(--ink);font:inherit;cursor:pointer">'+(T.photo?'<div class="r" style="justify-content:center;gap:10px">'+bot(30,42)+bot(30,42)+bot(30,42)+'</div><div class="m">Foto ditambahkan ✓</div>':'<div class="t">Ketuk untuk tambah foto</div><div class="m">Foto jernih membantu pembeli menilai kualitas</div>')+'</button><div class="c"><span class="k">Jumlah minyak</span><div class="r"><button class="q" data-a="q-" aria-label="Kurangi">−</button><div class="t" style="font-size:22px">'+T.qty+' Liter</div><button class="q" data-a="q+" aria-label="Tambah">+</button></div><p class="m" style="margin:8px 0 0">Perkiraan <b style="color:var(--g)">'+rp(T.qty*PRICE)+'</b> (Rp5.000/liter). Final mengikuti berat aktual.</p></div><div class="r"><button class="o'+(T.method=='jemput'?' on':'')+'" data-a="m:jemput" aria-pressed="'+(T.method=='jemput')+'"><b>Dijemput</b><span class="m">Pembeli datang</span></button><button class="o'+(T.method=='antar'?' on':'')+'" data-a="m:antar" aria-pressed="'+(T.method=='antar')+'"><b>Antar sendiri</b><span class="m">Ke titik koleksi</span></button></div>',f:'<button class="pb" data-a="list">Pasang Penawaran</button>'
-    }
-    ;
-    if(s==1)return {
-        t:'Status Penawaran',b:offer()+'<div class="c hl"><b>Penawaran tayang</b><p class="m" style="margin:4px 0 0">Menunggu pembeli memesan. Anda akan dapat notifikasi.</p></div>',f:'<button class="sb" data-a="cancel">Batalkan penawaran</button>'
-    }
-    ;
-    if(s==2)return {
-        t:'Pesanan Masuk',b:'<div class="c hl"><b>Budi (CV Hijau Lestari) memesan</b><p class="m" style="margin:4px 0 0">Metode: '+(T.bm=='jemput'?'dijemput ke lokasi Anda':'Anda antar ke titik koleksi')+'.</p></div>'+offer(),f:wait('Siapkan minyak. Pembeli akan menimbang dan mengirim hasilnya.')
-    }
-    ;
-    if(s==3)return {
-        t:'Konfirmasi Berat',b:'<div class="c"><span class="k">Hasil timbang pembeli</span><div class="t" style="font-size:30px">'+fm(T.w)+' L</div><div class="m">Perkiraan awal '+fm(T.qty)+' L</div></div><div class="c hl r"><span class="m">'+fm(T.w)+' L × Rp5.000</span><span class="t" style="font-size:22px;color:var(--g)">'+rp(total())+'</span></div>',f:'<button class="pb" data-a="sconf">Setujui '+fm(T.w)+' L · '+rp(total())+'</button><button class="sb" data-a="redo">Ajukan koreksi</button>'
-    }
-    ;
-    if(s==4)return {
-        t:'Menunggu Pembayaran',b:'<div class="c hl"><b>Berat disetujui</b><p class="m" style="margin:4px 0 0">'+fm(T.w)+' L · '+rp(total())+'. Pembeli sedang memilih metode bayar.</p></div>',f:wait('Menunggu pembeli membayar')
-    }
-    ;
-    if(s==5)return {
-        t:'Pembayaran Diterima',b:paidBox('s')+rate('Nilai pembeli',T.rs,'rs',T.rsd,'rsend'),f:T.rsd?wait('Menunggu pembeli memberi rating'):''
-    }
-    ;
-    return {
-        t:'Selesai',b:done('s'),f:'<button class="sb" data-a="reset">Ulangi simulasi</button>'
-    }
-    ;
-}
-function buyer() {
-    var s=T.stage;
-    if(s==0)return {
-        t:'Cari Minyak Jelantah',b:'<input aria-label="Cari lokasi" placeholder="Cari lokasi atau kecamatan"><div class="c ctr" style="padding:32px 12px"><div class="t">Belum ada penawaran</div><div class="m">Belum ada penjual di sekitar Anda. Coba lagi nanti.</div></div>',f:''
-    }
-    ;
-    if(s==1&&T.bv=='list')return {
-        t:'Cari Minyak Jelantah',b:'<input aria-label="Cari lokasi" placeholder="Cari lokasi atau kecamatan"><div class="m"><b>1 penawaran</b> di sekitar Anda</div><button class="c r" data-a="bdetail" style="width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="th">'+bot(28,40)+'</div><div style="flex:1"><div class="t">Minyak Jelantah '+fm(T.qty)+' Liter</div><div class="t" style="color:var(--g)">'+rp(T.qty*PRICE)+'</div><div class="m">0,8 km · ★ 4,8 · Siti Nurhaliza</div></div></button>',f:''
-    }
-    ;
-    if(s==1)return {
-        t:'Detail Penawaran',b:'<div class="c"><div class="th" style="width:100%;height:84px;gap:12px;grid-auto-flow:column;margin-bottom:8px">'+bot(34,50)+bot(34,50)+bot(34,50)+'</div><div class="t" style="font-size:17px">Minyak Jelantah '+fm(T.qty)+' Liter</div><div class="m">Rp5.000 / liter · bersih, tidak bercampur air</div><div style="margin-top:8px"><span class="tg">0,8 km</span> <span class="tg">★ 4,8</span></div></div><div class="r"><button class="o'+(T.bm=='jemput'?' on':'')+'" data-a="bm:jemput" aria-pressed="'+(T.bm=='jemput')+'"><b>Saya jemput</b><span class="m">1–2 jam</span></button><button class="o'+(T.bm=='antar'?' on':'')+'" data-a="bm:antar" aria-pressed="'+(T.bm=='antar')+'"><b>Penjual antar</b><span class="m">Titik koleksi</span></button></div><div class="c hl"><b>Harga final = berat ditimbang</b></div>',f:'<button class="pb" data-a="order">Pesan Sekarang</button><button class="sb" data-a="bback">Kembali</button>'
-    }
-    ;
-    if(s==2)return {
-        t:'Timbang Minyak',b:'<div class="c hl"><b>Pesanan dibuat</b><p class="m" style="margin:4px 0 0">Timbang minyak di lokasi, lalu masukkan berat aktual.</p></div><div class="c"><label class="k" for="w">Berat aktual (Liter)</label><input id="w" inputmode="decimal" value="'+fm(T.w)+'" style="font-size:26px;font-weight:800;height:56px;text-align:center"><div class="r" style="margin-top:8px"><span class="m">Perkiraan '+fm(T.qty)+' L</span><span class="t" style="color:var(--g)">'+rp(total())+'</span></div></div>',f:'<button class="pb" data-a="weigh"'+(wOk()?'':' disabled')+'>Kirim Hasil Timbang</button>'
-    }
-    ;
-    if(s==3)return {
-        t:'Menunggu Penjual',b:'<div class="c hl"><b>Hasil timbang terkirim</b><p class="m" style="margin:4px 0 0">'+fm(T.w)+' L · '+rp(total())+'. Menunggu penjual menyetujui.</p></div>',f:wait('Menunggu konfirmasi penjual')
-    }
-    ;
-    if(s==4)return {
-        t:'Pembayaran',b:'<div class="c r"><div><div class="t">Minyak Jelantah · '+fm(T.w)+' L</div><div class="m">dari Siti Nurhaliza</div></div><div class="t" style="font-size:18px;color:var(--g)">'+rp(total())+'</div></div><span class="k" style="margin:0">Metode pembayaran</span>'+['GoPay','OVO','DANA','Transfer Bank'].map(function(p) {
-            return '<button class="o'+(T.pay==p?' on':'')+'" data-a="pay:'+p+'" aria-pressed="'+(T.pay==p)+'" style="flex:none;min-height:48px"><b>'+p+'</b></button>'
-        }
-        ).join(''),f:'<button class="pb" data-a="dopay"'+(T.paying?' disabled':'')+'>'+(T.paying?'Memproses…':'Bayar '+rp(total()))+'</button>'
-    }
-    ;
-    if(s==5)return {
-        t:'Pembayaran Berhasil',b:paidBox('b')+rate('Nilai penjual',T.rb,'rb',T.rbd,'rbsend'),f:T.rbd?wait('Menunggu penjual memberi rating'):''
-    }
-    ;
-    return {
-        t:'Selesai',b:done('b'),f:'<button class="sb" data-a="reset">Ulangi simulasi</button>'
-    }
-    ;
-}
-function login(i) {
-    var r=T.ph[i].role,s=r=='s';
-    return {
-        t:'Masuk',b:'<div class="ctr"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z" fill="#E8C25A"/><path d="M12 19c0-4 3-6 7-6 0 4-3 6-7 6z" fill="#65A765"/></svg><div class="t" style="font-size:24px;color:var(--g)">MinyakBalik</div><div class="m">Kumpulkan. Transaksikan. Daur Ulang.</div></div><span class="k" style="margin:0">Masuk sebagai</span><div class="r"><button class="o'+(s?' on':'')+'" data-a="role:'+i+':s" aria-pressed="'+s+'"><b>Penjual</b><span class="m">Jual minyak</span></button><button class="o'+(!s?' on':'')+'" data-a="role:'+i+':b" aria-pressed="'+!s+'"><b>Pembeli</b><span class="m">Pengepul</span></button></div><input aria-label="Email atau No. HP" value="'+(s?'siti@contoh.id':'budi@hijaulestari.id')+'"><input type="password" aria-label="Kata sandi" value="rahasia123">',f:'<button class="pb" data-a="login:'+i+'">Masuk sebagai '+(s?'Penjual':'Pembeli')+'</button>'
-    }
-}
-function view(i) {
-    var p=T.ph[i];
-    return p.in?(p.role=='s'?seller():buyer()):login(i)
-}
-function paint(id,x) {
-    $(id).innerHTML='<div class="hd"><h3>'+x.t+'</h3></div><div class="bd">'+x.b+'</div><div class="ft">'+x.f+'</div>'
+function renderPhone(device, view) {
+  const loggedIn = device === 0 ? state.sellerLoggedIn : state.buyerLoggedIn;
+  const content = loggedIn ? view() : loginView(device);
+  const name = device === 0 ? "Siti Nurhaliza" : "Budi · CV Hijau Lestari";
+  $(`#phone-${device}`).innerHTML = `<div class="phone-head"><div class="avatar">${device===0?"🧑‍🌾":"🛒"}</div><h2>${content.title}</h2><span class="muted">${loggedIn?name:""}</span></div><div class="phone-body">${content.body}</div><div class="phone-foot">${content.footer||""}</div>`;
+  $(`#label-${device}`).textContent = device===0 ? `Perangkat 1 · ${loggedIn?"Penjual":"Belum masuk"}` : `Perangkat 2 · ${loggedIn?"Pembeli":"Belum masuk"}`;
 }
 function render() {
-    var N=['Draft','Penawaran','Dipesan','Ditimbang','Disepakati','Dibayar','Selesai'];
-    $('#stg').innerHTML=N.map(function(n,i) {
-        return '<span class="'+(i<T.stage?'d':i==T.stage?'n':'')+'">'+n+'</span>'
-    }
-    ).join('')+'<button data-a="full">Reset ke login</button>';
-    paint('#p1',view(0));
-    paint('#p2',view(1));
-    [0,1].forEach(function(i) {
-        var p=T.ph[i];$('#h'+(i+1)).textContent='HP '+(i+1)+' · '+(p.in?(p.role=='s'?'Penjual · Siti Nurhaliza':'Pembeli · Budi, CV Hijau Lestari'):'belum masuk')
-    }
-    );
-    var h='<div class="c"><span class="k">Log transaksi (langsung)</span><ol>'+(T.log.length?T.log.slice(0,7).map(function(x) {
-        return '<li>'+x+'</li>'
-    }
-    ).join(''):'<li>Belum ada aktivitas. Masuk di kedua HP untuk mulai.</li>')+'</ol></div>';
-    if(T.stage==6)h+='<div class="c hl"><span class="k">Bukti MVP</span><ol><li>Penjual memasang penawaran '+fm(T.qty)+' L</li><li>Pembeli memesan ('+(T.bm=='jemput'?'dijemput':'diantar')+')</li><li>Berat aktual '+fm(T.w)+' L disepakati kedua pihak</li><li>'+rp(total())+' terbayar via '+T.pay+'</li><li>Kepuasan: penjual ★ '+T.rs+', pembeli ★ '+T.rb+'</li><li>'+fm(T.w)+' L minyak tidak terbuang ke lingkungan</li></ol></div>';
-    $('#info').innerHTML=h;
+  const labels = ["Draft","Penawaran","Dipesan","Ditimbang","Disepakati","Dibayar","Diterima","Selesai"];
+  $("#progress").innerHTML = labels.map((label,index)=>`<span class="step ${index<state.stage?"done":index===state.stage?"current":""}">${label}</span>`).join("") + '<button class="reset-all" data-action="reset-all">Reset simulasi</button>';
+  renderPhone(0,sellerView);
+  renderPhone(1,buyerView);
+  const eventList = state.events.length ? state.events.slice(0,8).map(item=>`<li class="log-item">${escapeHtml(item)}</li>`).join("") : "<li>Belum ada aktivitas. Masuk di kedua perangkat untuk memulai.</li>";
+  let proof = "";
+  if (state.stage === 7) proof = card(`<span class="eyebrow">Ringkasan alur MVP</span><ol><li>Penjual memasang penawaran ${decimal(state.quantity)} liter dan menentukan metode penyerahan.</li><li>Pembeli memesan tanpa mengubah metode penyerahan.</li><li>Berat aktual ${decimal(state.actualWeight)} liter disetujui kedua pihak.</li><li>Pembeli membayar ${money(total())} melalui ${escapeHtml(state.payment)} di aplikasi.</li><li>Pembeli mengonfirmasi minyak diterima, lalu dana diteruskan kepada penjual.</li><li>Kedua pihak memberi rating.</li></ol><p class="muted">Catatan: transaksi langsung antara penjual dan pembeli. Tidak ada pengepul dalam alur MVP ini.</p>`,"soft");
+  $("#summary").innerHTML = card(`<span class="eyebrow">Aktivitas transaksi</span><ol>${eventList}</ol>`) + proof;
 }
-document.addEventListener('click',function(e) {
-    var el=e.target.closest('[data-a]');if(!el)return;var a=el.getAttribute('data-a'),p=a.split(':'); if(a=='q+')T.qty=Math.min(50,T.qty+1);else if(a=='q-')T.qty=Math.max(1,T.qty-1); else if(p[0]=='m')T.method=p[1];else if(p[0]=='bm')T.bm=p[1];else if(a=='ph')T.photo=!T.photo; else if(a=='list') {
-        T.stage=1;T.bv='list';T.w=T.qty;lg('Penjual memasang penawaran '+fm(T.qty)+' L')
-    }
-    else if(a=='cancel') {
-        T.stage=0;lg('Penjual membatalkan penawaran')
-    }
-    else if(a=='bdetail')T.bv='detail';else if(a=='bback')T.bv='list'; else if(a=='order') {
-        T.stage=2;lg('Pembeli memesan ('+T.bm+')')
-    }
-    else if(a=='weigh') {
-        T.stage=3;lg('Pembeli menimbang '+fm(T.w)+' L = '+rp(total()))
-    }
-    else if(a=='redo') {
-        T.stage=2;lg('Penjual meminta koreksi berat')
-    }
-    else if(a=='sconf') {
-        T.stage=4;lg('Penjual menyetujui berat '+fm(T.w)+' L')
-    }
-    else if(p[0]=='pay')T.pay=p[1]; else if(a=='dopay') {
-        T.paying=true;render();setTimeout(function() {
-            T.paying=false;T.stage=5;lg('Pembeli membayar '+rp(total())+' via '+T.pay);render()
-        }
-        ,900);return
-    }
-    else if(p[0]=='rs')T.rs=+p[1];else if(p[0]=='rb')T.rb=+p[1]; else if(a=='rsend') {
-        T.rsd=true;lg('Penjual menilai pembeli ★ '+T.rs)
-    }
-    else if(a=='rbsend') {
-        T.rbd=true;lg('Pembeli menilai penjual ★ '+T.rb)
-    }
-    else if(p[0]=='role') {
-        T.ph[+p[1]].role=p[2]
-    }
-    else if(p[0]=='login') {
-        var i=+p[1];T.ph[i].in=1;lg('HP '+(i+1)+' masuk sebagai '+(T.ph[i].role=='s'?'Penjual':'Pembeli'))
-    }
-    else if(a=='reset') {
-        var q=T.ph;T=D();T.ph=q
-    }
-    else if(a=='full') {
-        T=D()
-    }
-    if(T.stage==5&&T.rsd&&T.rbd) {
-        T.stage=6;lg('Transaksi selesai')
-    }
-    render();
+function finishIfRated() {
+  if (state.stage === 6 && state.sellerRated && state.buyerRated) {
+    state.stage = 7;
+    logEvent("Kedua pihak menyelesaikan rating. Transaksi selesai.");
+  }
 }
-);
-document.addEventListener('input',function(e) {
-    if(e.target.id!='w')return;var v=parseFloat(e.target.value.replace(',','.'));T.w=isNaN(v)?0:v; var pos=e.target.selectionStart;render();var w=$('#w');w.focus();w.setSelectionRange(pos,pos);
-}
-);
+
+document.addEventListener("click", event => {
+  const buttonEl = event.target.closest("[data-action]");
+  if (!buttonEl) return;
+  const action = buttonEl.dataset.action;
+  const [type, value, extra] = action.split(":");
+
+  if (type === "login") {
+    if (value === "0") { state.sellerLoggedIn = true; logEvent("Penjual masuk ke aplikasi."); }
+    else { state.buyerLoggedIn = true; logEvent("Pembeli masuk ke aplikasi."); }
+  } else if (action === "reset-all" || action === "reset") {
+    state = initialState();
+  } else if (action === "photo") {
+    state.offerPhoto = !state.offerPhoto;
+  } else if (type === "quantity") {
+    state.quantity = Math.max(1,Math.min(50,state.quantity + Number(value)));
+  } else if (type === "method") {
+    state.method = value;
+  } else if (action === "publish") {
+    state.stage=1; state.buyerScreen="list"; state.actualWeight=state.quantity;
+    logEvent(`Penjual memasang penawaran ${decimal(state.quantity)} liter.`);
+  } else if (action === "cancel") {
+    state.stage=0; logEvent("Penjual membatalkan penawaran.");
+  } else if (action === "detail") {
+    state.buyerScreen="detail";
+  } else if (action === "back-list") {
+    state.buyerScreen="list";
+  } else if (action === "order") {
+    state.stage=2; logEvent(`Pembeli memesan minyak. Metode penyerahan: ${state.method==="pickup"?"diambil di lokasi penjual":"diantar penjual"}.`);
+  } else if (action === "submit-weight") {
+    if (!validWeight()) return;
+    state.stage=3; logEvent(`Pembeli mengirim hasil timbang ${decimal(state.actualWeight)} liter.`);
+  } else if (action === "approve") {
+    state.stage=4; logEvent(`Penjual menyetujui berat ${decimal(state.actualWeight)} liter.`);
+  } else if (action === "redo") {
+    state.stage=2; logEvent("Penjual meminta penimbangan ulang.");
+  } else if (type === "payment") {
+    state.payment=value;
+  } else if (action === "pay") {
+    if (state.paying) return;
+    state.paying=true; render();
+    window.setTimeout(()=>{
+      state.paying=false; state.stage=5;
+      logEvent(`Pembeli membayar ${money(total())} melalui ${state.payment}. Dana ditahan sementara di sistem.`);
+      render();
+    },650);
+    return;
+  } else if (action === "confirm-received") {
+    state.stage=6;
+    logEvent("Pembeli mengonfirmasi minyak telah diterima. Dana diteruskan kepada penjual.");
+  } else if (type === "rate") {
+    if (value==="seller") state.sellerRating=Number(extra);
+    else state.buyerRating=Number(extra);
+  } else if (action === "send-seller-rating") {
+    state.sellerRated=true; logEvent(`Penjual memberi rating ${state.sellerRating}/5 kepada pembeli.`);
+  } else if (action === "send-buyer-rating") {
+    state.buyerRated=true; logEvent(`Pembeli memberi rating ${state.buyerRating}/5 kepada penjual.`);
+  }
+  finishIfRated();
+  render();
+});
+
+document.addEventListener("input", event => {
+  if (event.target.id === "actual-weight") {
+    const value = Number(event.target.value);
+    state.actualWeight = value;
+    const error = $("#weight-error");
+    const submit = document.querySelector('[data-action="submit-weight"]');
+    if (error) error.textContent = validWeight() ? "" : "Masukkan berat lebih dari 0 dan maksimal 50 liter.";
+    if (submit) submit.disabled = !validWeight();
+    const totalLabel = document.querySelector("#phone-1 .price");
+    if (totalLabel) totalLabel.textContent = money(total());
+  }
+  if (event.target.id === "search-offer") state.search = event.target.value;
+});
+
 render();
-    </script>
+</script>
 </body>
 </html>
