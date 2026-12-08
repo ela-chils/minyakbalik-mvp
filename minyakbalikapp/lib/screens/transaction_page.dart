@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'review_page.dart';
 
 class TransactionPage extends StatefulWidget {
   final int estimatedQty;
@@ -638,6 +639,38 @@ class _TransactionPageState extends State<TransactionPage> {
         ),
         const SizedBox(height: 14),
         SizedBox(
+          height: 50,
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ReviewPage(
+                    sellerName: widget.sellerName,
+                    actualWeight: _actualWeight,
+                    totalFormatted: _rp(_total),
+                    paymentMethod: _selectedPay,
+                  ),
+                ),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: hijau,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              elevation: 0,
+            ),
+            child: const Text(
+              'Beri Ulasan',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
           height: 46,
           width: double.infinity,
           child: OutlinedButton(
@@ -657,22 +690,21 @@ class _TransactionPageState extends State<TransactionPage> {
         ),
         const SizedBox(height: 8),
         SizedBox(
-          height: 50,
+          height: 46,
           width: double.infinity,
-          child: ElevatedButton(
+          child: OutlinedButton(
             onPressed: () =>
                 Navigator.of(context).popUntil((route) => route.isFirst),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: hijau,
-              foregroundColor: Colors.white,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: hijau,
+              side: const BorderSide(color: hijau, width: 1.5),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
-              elevation: 0,
             ),
             child: const Text(
               'Kembali ke Beranda',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
             ),
           ),
         ),
