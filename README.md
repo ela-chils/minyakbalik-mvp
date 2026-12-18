@@ -5,6 +5,32 @@ Anggota Kelompok:
 3. Arsyadillah Fahran Daniswara 24.0504.0009
 4. Wiji Prasetyo 24.0504.0027
 
+# Kontribusi Anggota Kelompok 
+1. Nur Laela Qodriyah
+- Menyusun bagian Pasar dan Kata Kunci, meliputi identifikasi target pasar, permasalahan pengguna, proposisi nilai, serta riset kata kunci menggunakan Google Trends.
+- Membantu menyusun lembar rencana pemasaran.
+- Berperan sebagai fasilitator, pencatat, dan pengamat dalam kegiatan pengujian prototipe.
+- Merapikan seluruh berkas tugas kelompok serta melakukan pengecekan (checklist) untuk memastikan seluruh dokumen dan persyaratan tugas telah lengkap.
+
+2. Arsyadillah Fahran Daniswara
+- Menyusun bagian Kanal dan Kalender Konten, meliputi pemilihan kanal pemasaran serta perencanaan konten selama tujuh hari.
+- Menyusun bagian HKI dan Privasi, meliputi pemeriksaan hak kekayaan intelektual, lisensi aset, dan perlindungan data pengguna.
+- Berperan sebagai fasilitator, pencatat, dan pengamat dalam kegiatan pengujian prototipe.
+- Bekerja sama dengan Wiji Prasetyo dalam pembuatan video demo aplikasi MinyakBalik.
+
+3. Wiji Prasetyo
+- Menyusun bagian Metrik AARRR, meliputi perhitungan CTR, CPC, CAC, serta analisis metrik pemasaran.
+- Membantu menganalisis data kampanye dan efektivitas pemasaran aplikasi.
+- Berperan sebagai fasilitator, pencatat, dan pengamat dalam kegiatan pengujian prototipe.
+- Bekerja sama dengan Arsyadillah Fahran Daniswara dalam pembuatan video demo aplikasi MinyakBalik.
+
+4. Indah Candraningtyas
+- Menyusun bagian Monetisasi, meliputi pemilihan model bisnis, perhitungan pendapatan per transaksi, titik impas CAC, serta LTV/CAC.
+- Membantu menganalisis kelayakan model pendapatan aplikasi MinyakBalik.
+- Berperan sebagai fasilitator, pencatat, dan pengamat dalam kegiatan pengujian prototipe.
+- Membuat poster sebagai salah satu media promosi aplikasi MinyakBalik.
+
+
 # Asumsi Paling Berisiko
 Masyarakat bersedia menggunakan MinyakBalik untuk menjual minyak jelantah melalui sistem penjemputan atau pengantaran yang mudah dan praktis.
 
