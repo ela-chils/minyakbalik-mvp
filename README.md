@@ -49,6 +49,9 @@ Bentuk ini dipilih karena MinyakBalik sudah memiliki alur transaksi yang dapat d
 # Pembagian Kartu
 https://trello.com/b/Q0MRvu5A/minyakbalik
 
+# Link Google Drive
+https://drive.google.com/drive/folders/1qDsoDryp0UFYotQRkHeCH55uML9XQ_jH?usp=sharing
+
 # Definition of Done (DoD)
 Sebuah tugas dinyatakan selesai apabila:
 1. Fitur sesuai dengan tugas yang diberikan.
