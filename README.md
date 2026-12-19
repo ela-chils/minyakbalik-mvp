@@ -59,3 +59,5 @@ Sebuah tugas dinyatakan selesai apabila:
 3. Perubahan sudah di-commit dan di-push ke branch masing-masing.
 4. Pull Request sudah diperiksa oleh anggota lain.
 5. Perubahan sudah digabungkan ke branch utama (main).
+
+
