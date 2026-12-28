@@ -7,6 +7,7 @@ Anggota Kelompok:
 
 # Kontribusi Anggota Kelompok 
 1. Nur Laela Qodriyah
+- Membuat Prototipe MinyakBalik
 - Menyusun bagian Pasar dan Kata Kunci, meliputi identifikasi target pasar, permasalahan pengguna, proposisi nilai, serta riset kata kunci menggunakan Google Trends.
 - Membantu menyusun lembar rencana pemasaran.
 - Berperan sebagai fasilitator, pencatat, dan pengamat dalam kegiatan pengujian prototipe.
