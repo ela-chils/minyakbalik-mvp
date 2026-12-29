@@ -18,7 +18,7 @@ Anggota Kelompok:
 - Menyusun bagian Kanal dan Kalender Konten, meliputi pemilihan kanal pemasaran serta perencanaan konten selama tujuh hari.
 - Menyusun bagian HKI dan Privasi, meliputi pemeriksaan hak kekayaan intelektual, lisensi aset, dan perlindungan data pengguna.
 - Berperan sebagai fasilitator, pencatat, dan pengamat dalam kegiatan pengujian prototipe.
-- Bekerja sama dengan Wiji Prasetyo dalam pembuatan video demo aplikasi MinyakBalik.
+- Bekerja sama dengan Wiji Prasetyo, dalam pembuatan video demo aplikasi MinyakBalik.
 - kontribusi dalam membuat vidio pitchdeck.
 
 3. Wiji Prasetyo
