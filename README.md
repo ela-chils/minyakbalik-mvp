@@ -61,4 +61,6 @@ Sebuah tugas dinyatakan selesai apabila:
 4. Pull Request sudah diperiksa oleh anggota lain.
 5. Perubahan sudah digabungkan ke branch utama (main).
 
+.
+
 
