@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'transaction_page.dart';
 
 
 class BuyerPage extends StatefulWidget {
@@ -646,29 +646,4 @@ class BuyerOrderPage extends StatelessWidget {
       ),
     );
   }
-
-  Widget orderItem(String judul, String isi) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 9),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            judul,
-            style: const TextStyle(
-              color: Color(0xFF4A5E50),
-            ),
-          ),
-          Text(
-            isi,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF16301F),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
-
